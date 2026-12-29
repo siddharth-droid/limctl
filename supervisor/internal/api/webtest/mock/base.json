@@ -1,0 +1,156 @@
+{
+ "providers": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "available": true,
+   "version": "2.1.331",
+   "tested_version": "2.1.331",
+   "features": [
+    {
+     "name": "Start a session",
+     "supported": true,
+     "evidence": "used with a live provider"
+    },
+    {
+     "name": "Send a follow-up or resume",
+     "supported": true,
+     "evidence": "used with a live provider"
+    },
+    {
+     "name": "Interrupt a turn",
+     "supported": false,
+     "evidence": "headless Claude Code has no such request; stopping ends the process"
+    },
+    {
+     "name": "Stop the process",
+     "supported": true,
+     "evidence": "used with a live provider"
+    },
+    {
+     "name": "Run approved commands in a sandbox",
+     "supported": true,
+     "evidence": "tested with the real program and a scripted model"
+    },
+    {
+     "name": "Run approved commands without isolation",
+     "supported": true,
+     "evidence": "used with a live provider; only in sessions started that way"
+    },
+    {
+     "name": "Usage and quota",
+     "supported": true,
+     "evidence": "used with a live provider"
+    }
+   ],
+   "provider_supports": {
+    "provider": "claude-code",
+    "version": "2.1.331",
+    "streaming_events": "supported",
+    "in_process_turn_interrupt": "unsupported",
+    "process_signal_terminate": "supported",
+    "session_resume": "supported",
+    "interactive_approvals": "untested",
+    "distinct_tool_failure_hook": "supported",
+    "per_step_token_usage": "supported",
+    "actual_billed_cost": "unavailable",
+    "list_equivalent_cost": "supported",
+    "quota_windows_push": "supported",
+    "quota_windows_on_demand": "unsupported",
+    "native_sandbox_reported": "supported"
+   }
+  },
+  {
+   "id": "codex",
+   "name": "Codex",
+   "available": true,
+   "version": "0.177.3",
+   "tested_version": "0.177.3",
+   "features": [
+    {
+     "name": "Start a session",
+     "supported": true,
+     "evidence": "used with a live provider"
+    },
+    {
+     "name": "Send a follow-up or resume",
+     "supported": true,
+     "evidence": "used with a live provider"
+    },
+    {
+     "name": "Interrupt a turn",
+     "supported": true,
+     "evidence": "used with a live provider; a running command is not stopped"
+    },
+    {
+     "name": "Stop the process",
+     "supported": true,
+     "evidence": "used with a live provider"
+    },
+    {
+     "name": "Approve file changes from here",
+     "supported": true,
+     "evidence": "used with a live provider"
+    },
+    {
+     "name": "Edit files or run commands with write access",
+     "supported": false,
+     "evidence": "its commands run without asking and can leave files that other programs act on"
+    },
+    {
+     "name": "Approve commands outside its sandbox",
+     "supported": false,
+     "evidence": "such requests are refused"
+    },
+    {
+     "name": "Usage and quota",
+     "supported": true,
+     "evidence": "used with a live provider"
+    }
+   ],
+   "provider_supports": {
+    "provider": "codex",
+    "version": "0.177.3",
+    "streaming_events": "supported",
+    "in_process_turn_interrupt": "supported",
+    "process_signal_terminate": "supported",
+    "session_resume": "supported",
+    "interactive_approvals": "untested",
+    "distinct_tool_failure_hook": "supported",
+    "per_step_token_usage": "supported",
+    "actual_billed_cost": "unavailable",
+    "list_equivalent_cost": "unsupported",
+    "quota_windows_push": "supported",
+    "quota_windows_on_demand": "supported",
+    "native_sandbox_reported": "supported"
+   }
+  }
+ ],
+ "runtimes": [
+  {
+   "id": "native-agent-sandbox",
+   "hosts_live_agents": true,
+   "enforces": [],
+   "note": "The agent runs directly and relies on its own sandbox. The supervisor adds no isolation."
+  },
+  {
+   "id": "linux-bwrap-offline",
+   "hosts_live_agents": false,
+   "enforces": [
+    "write_confined",
+    "read_confined",
+    "git_host_exec_safe",
+    "sibling_refs_safe",
+    "network_none",
+    "env_and_fds_scrubbed",
+    "process_contained",
+    "wsl_interop_hidden",
+    "git_read_only",
+    "git_config_hidden",
+    "no_named_sockets",
+    "kernel_keyring_blocked"
+   ],
+   "note": "Runs approved Claude Code commands, one at a time. The agent itself runs outside it."
+  }
+ ]
+}

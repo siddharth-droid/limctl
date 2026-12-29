@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agctl: see what is left of your Claude Code and Codex limits</title>
+<meta name="description" content="One local page for the limits of Claude Code, Codex and Antigravity: how much is left, when it resets, and which agents are running. Free, open source, no telemetry.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="agctl. Know your limits.">
+<meta property="og:description" content="How much each coding agent has left, when it resets, and what needs you. On one page, only on your computer.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://siddharth-droid.github.io/agctl/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main"><a class="mark" href="#top">agctl</a><span class="links"><a href="#why">Why</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a></span><a class="small-button" href="https://github.com/siddharth-droid/agctl">GitHub</a></nav>
+<main id="main">
+
+<header class="hero" id="top">
+  <div class="hero-text">
+    <h1>Know your limits.</h1>
+    <p class="lead">See what is left of your Claude Code, Codex and Antigravity limits, when it resets, and what your agents are doing. On one page, only on your computer.</p>
+    <a class="button" href="#install">Get agctl <svg class="icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M1.5 8h13M10 3.5L14.5 8 10 12.5"/></svg></a>
+    <p class="fine">Free and open source. For Linux and WSL2. Early alpha.</p>
+  </div>
+</header>
+
+<section class="show">
+  <div class="head"><h2>Which agent has room right&nbsp;now?</h2><p>Every limit is a bar on one line of time. Left of the line is the time that has passed, right of it the time until the reset.</p></div>
+  <figure class="frame"><img src="images/limits.png" width="2000" height="1491" alt="The limits page of agctl. Headline: Codex has the most room. Below it, the 5 hour and weekly limits of Claude Code, Codex and Antigravity as bars, each with the percentage used, the time until its reset and the age of the reading."></figure>
+</section>
+
+<section class="why" id="why">
+  <article>
+    <div><h3>Windows and WSL on one&nbsp;page</h3><p>Claude Code in Windows Terminal, Codex in WSL, one more in your editor. agctl finds them all and puts the one that is waiting for you on&nbsp;top.</p></div>
+    <figure class="frame"><img loading="lazy" src="images/agents.png" alt="A table of five running agents on Windows and in WSL. The first one, Claude Code, is marked as waiting for permission to edit a file."></figure>
+  </article>
+  <article>
+    <div><h3>It says when it is not&nbsp;sure</h3><p>Every number shows its age. An old, unclear or missing one is marked as such, and never counted as&nbsp;room.</p></div>
+    <figure class="frame"><img loading="lazy" src="images/uncertain.png" alt="Four 5 hour limits. One reads 21 or 74 percent, used, uncertain, and explains why. One has reset since it was read and shows no number."></figure>
+  </article>
+  <article>
+    <div><h3>No command without your&nbsp;yes</h3><p>In its larger mode, agctl also starts agents. Claude Code then runs a command only after you have seen all of it, with what it can reach and what it&nbsp;cannot.</p></div>
+    <figure class="frame"><img loading="lazy" src="images/review.png" alt="The review of a command before it runs. It lists what the command can use, such as the project folder, and what it cannot reach, such as the network, logins and other files."></figure>
+  </article>
+</section>
+
+<section class="say" aria-label="In short"><p>Your agents could work all day. Their limits do not. Look once, and you know who can take the next&nbsp;job.</p></section>
+
+<section class="privacy" id="privacy">
+  <div class="head"><h2>Your prompts are none of its&nbsp;business.</h2><p>agctl runs on your computer and answers only there. No account, no telemetry, nothing sent&nbsp;anywhere.</p></div>
+  <div class="two">
+    <div><h3>What it reads</h3><ul><li>Which agents run, since when and in which version</li><li>The percentages and reset times the agents report themselves</li><li>One line in Claude Code's settings, only if you turn its limits on</li></ul></div>
+    <div><h3>What it never reads</h3><ul class="never"><li>Your prompts, answers and transcripts</li><li>Login files and tokens</li><li>The command lines, variables and memory of other programs</li></ul></div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="head"><h2>Running in three&nbsp;steps</h2><p>No root, and no settings changed without asking&nbsp;you.</p></div>
+  <ol>
+    <li><h3>Install</h3><div class="code"><button type="button">Copy</button><pre tabindex="0"><code>v=0.5.0-alpha.1
+u=https://github.com/siddharth-droid/agctl/releases/download/v$v
+curl -LO $u/agctl-$v-linux-amd64.tar.gz
+curl -LO $u/agctl-$v-linux-amd64.tar.gz.sha256
+sha256sum -c agctl-$v-linux-amd64.tar.gz.sha256
+tar xzf agctl-$v-linux-amd64.tar.gz
+./agctl-$v-linux-amd64/install.sh</code></pre></div></li>
+    <li><h3>Turn on Claude Code's limits</h3><p>It shows the one setting it changes, and asks first. On Windows, add <code>--windows</code>.</p><div class="code"><button type="button">Copy</button><pre tabindex="0"><code>agctl claude-limits on</code></pre></div></li>
+    <li><h3>Open the page</h3><p>It prints an address and a code for signing in.</p><div class="code"><button type="button">Copy</button><pre tabindex="0"><code>agctl observe</code></pre></div></li>
+  </ol>
+</section>
+
+<section class="questions" id="questions">
+  <div class="head"><h2>Questions</h2></div>
+  <div>
+    <details><summary>Does it work on a Mac?</summary><p>Not yet. agctl runs on Linux and on Windows with WSL2, on 64 bit Intel and AMD computers.</p></details>
+    <details><summary>Does asking for the numbers use up my limit?</summary><p>No. No model runs. Claude Code hands its numbers to its status line by itself, and Codex and Antigravity are asked for their own reports when you press "Read now".</p></details>
+    <details><summary>Can agctl start or stop my agents?</summary><p>Not with <code>agctl observe</code>, which can only look. A separate mode, <code>agctl serve</code>, starts Claude Code and Codex and asks you before Claude Code runs a command.</p></details>
+    <details><summary>Which plans does it know?</summary><p>Claude Code with a Pro or Max plan, and personal Codex accounts. Codex Business and Enterprise accounts are not supported yet.</p></details>
+    <details><summary>Are the numbers right?</summary><p>They are the agents' own. In a Windows terminal they agreed with Claude Code's <code>/usage</code> within one point. This is an alpha, so compare them now and then.</p></details>
+    <details><summary>How do I get rid of it?</summary><p><code>agctl uninstall</code> puts Claude Code's setting back as it was, removes the programs and says which data stays. Add <code>--data</code> to delete that as well.</p></details>
+    <details><summary>Is it made by Anthropic, OpenAI or Google?</summary><p>No. agctl is an independent project under the MIT licence.</p></details>
+  </div>
+</section>
+
+<section class="last"><h2>Know your limits.</h2><a class="button" href="#install">Get agctl <svg class="icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M1.5 8h13M10 3.5L14.5 8 10 12.5"/></svg></a></section>
+</main>
+<footer><span class="mark">agctl</span><nav aria-label="More"><a href="https://github.com/siddharth-droid/agctl">Source</a><a href="https://github.com/siddharth-droid/agctl/issues">Report a problem</a><a href="https://github.com/siddharth-droid/agctl/blob/main/SECURITY.md">Security</a><a href="https://github.com/siddharth-droid/agctl/blob/main/LICENSE">MIT licence</a><a href="#privacy">Privacy</a></nav><p>This page sets no cookies and counts no visits. Claude, Codex and Antigravity belong to their owners, who have nothing to do with agctl.</p></footer>
+</body>
+</html>

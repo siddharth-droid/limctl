@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>agctl</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<dialog id="new-session" class="sheet" aria-labelledby="ns-title">
+  <form id="new-session-form">
+    <header><h2 id="ns-title">New session</h2></header>
+    <div class="sheet-body">
+      <fieldset class="choice pair" id="ns-providers"><legend>Agent</legend></fieldset>
+      <p class="danger" id="ns-reads" hidden></p>
+      <label>Folder
+        <input name="workspace" required autocomplete="off" spellcheck="false" list="ns-workspaces" aria-describedby="ns-folder">
+        <datalist id="ns-workspaces"></datalist>
+        <small id="ns-folder">Root of a git repository, as a Linux path like /home/you/project</small>
+      </label>
+      <label>Task
+        <textarea name="prompt" rows="5" required aria-describedby="ns-task"></textarea>
+        <small id="ns-task">The first line becomes the title. The rest is not written to disk unless you save conversations.</small>
+      </label>
+      <fieldset class="choice"><legend>Access</legend>
+        <label><input type="radio" name="access" value="read_only" checked><span><b>Read only</b><small id="ns-ro"></small></span></label>
+        <label><input type="radio" name="access" value="workspace_write"><span><b>Edit files</b><small id="ns-rw"></small></span></label>
+        <label><input type="radio" name="access" value="isolated_commands"><span><b>Edit and run isolated commands</b><small id="ns-iso"></small></span></label>
+        <label class="risky"><input type="radio" name="access" value="unrestricted_commands"><span><b>Unrestricted commands</b><small id="ns-all"></small></span></label>
+      </fieldset>
+      <p class="dim">The agent itself always runs normally on this computer. Only its commands can be isolated.</p>
+    </div>
+    <p class="form-error error" role="alert" hidden></p>
+    <footer><button type="button" class="quiet" data-do="close-dialog">Cancel</button><span class="grow"></span><button class="primary">Start session</button></footer>
+  </form>
+</dialog>
+<dialog id="help" class="small-dialog" aria-labelledby="help-title">
+  <h2 id="help-title">Keyboard shortcuts</h2>
+  <dl class="keys">
+    <dt>New session</dt><dd><kbd>Alt</kbd><kbd>N</kbd></dd>
+    <dt>Previous or next session</dt><dd><kbd>Alt</kbd><kbd>↑</kbd><kbd>↓</kbd></dd>
+    <dt>Write a message</dt><dd><kbd>/</kbd></dd>
+    <dt>Send it</dt><dd><kbd>Ctrl</kbd><kbd>Enter</kbd></dd>
+    <dt>Show or hide files</dt><dd><kbd>Alt</kbd><kbd>F</kbd></dd>
+    <dt>Show or hide details</dt><dd><kbd>Alt</kbd><kbd>D</kbd></dd>
+    <dt>Inbox</dt><dd><kbd>Alt</kbd><kbd>A</kbd></dd>
+  </dl>
+  <p class="dim">Approvals have no shortcut on purpose: each one is reviewed first.</p>
+  <footer><span class="grow"></span><button type="button" data-do="close-help">Close</button></footer>
+</dialog>
+<dialog id="sure" class="small-dialog" aria-labelledby="sure-title" aria-describedby="sure-text">
+  <h2 id="sure-title"></h2>
+  <p id="sure-text"></p>
+  <footer><span class="grow"></span><button type="button" class="quiet" id="sure-no" data-do="sure-no">Cancel</button><button type="button" class="destructive" id="sure-yes" data-do="sure-yes"></button></footer>
+</dialog>
+<dialog id="review" class="sheet review" aria-labelledby="review-title"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

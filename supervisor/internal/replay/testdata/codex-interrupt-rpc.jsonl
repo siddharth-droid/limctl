@@ -1,0 +1,7 @@
+{"ts":"2026-12-22T10:50:00Z","dir":"server->client","msg":{"id":4,"result":{"model":"gpt-6.3-astra","sandbox":{"type":"readOnly","networkAccess":false},"approvalPolicy":"on-request","thread":{"id":"synth-int-thread","cliVersion":"0.177.3"}}}}
+{"ts":"2026-12-22T10:50:01Z","dir":"server->client","msg":{"method":"turn/started","params":{"threadId":"synth-int-thread","turn":{"id":"synth-int-turn-1"}}}}
+{"ts":"2026-12-22T10:50:02Z","dir":"server->client","msg":{"method":"item/started","params":{"threadId":"synth-int-thread","turnId":"synth-int-turn-1","item":{"id":"exec-done","type":"commandExecution","status":"inProgress","command":"/bin/bash -lc 'cat a.txt'"}}}}
+{"ts":"2026-12-22T10:50:03Z","dir":"server->client","msg":{"method":"item/completed","params":{"threadId":"synth-int-thread","turnId":"synth-int-turn-1","item":{"id":"exec-done","type":"commandExecution","status":"completed","command":"/bin/bash -lc 'cat a.txt'","exitCode":0,"durationMs":12}}}}
+{"ts":"2026-12-22T10:50:04Z","dir":"server->client","msg":{"method":"item/started","params":{"threadId":"synth-int-thread","turnId":"synth-int-turn-1","item":{"id":"exec-inflight","type":"commandExecution","status":"inProgress","command":"/bin/bash -lc 'sleep 6'"}}}}
+{"ts":"2026-12-22T10:50:05Z","dir":"server->client","msg":{"id":7,"result":{}}}
+{"ts":"2026-12-22T10:50:05.001Z","dir":"server->client","msg":{"method":"turn/completed","params":{"threadId":"synth-int-thread","turn":{"id":"synth-int-turn-1","status":"interrupted","durationMs":4001}}}}

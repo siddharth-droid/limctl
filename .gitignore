@@ -1,0 +1,43 @@
+# Local state: databases, captures, logs
+*.db
+*.db-*
+*.sqlite*
+*.jsonl
+!supervisor/internal/replay/testdata/*.jsonl
+*.log
+state/
+captures/
+
+# Credentials and provider state
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+auth.json
+.credentials.json
+credentials.json
+.codex/
+codex-home/
+.claude/settings.local.json
+
+# Build output, caches, editors
+/supervisor/agctl
+/supervisor/bin/
+*.exe
+*.test
+*.out
+__pycache__/
+node_modules/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.playwright-mcp/
+
+# Releases built by scripts/release.sh
+/dist/
