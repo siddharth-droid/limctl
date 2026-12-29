@@ -10,7 +10,7 @@ import { start as startRoom } from "./room.js";
 
 // The token lives in this origin's storage, which includes the port. A cookie would be sent to every
 // other local server too.
-const KEY = "agctl-token";
+const KEY = "limctl-token";
 let token = localStorage.getItem(KEY);
 
 const state = {
@@ -18,7 +18,7 @@ const state = {
   at: null, tried: false, stuck: false, readErrors: {}, sendError: null,
   history: null, reading: new Set(), notify: notify.state(), level: notify.level(),
   talk: null, files: null, filesError: null, diffs: {}, side: false,
-  panel: localStorage.getItem("agctl-panel") || null, theme: localStorage.getItem("agctl-theme") || "auto",
+  panel: localStorage.getItem("limctl-panel") || null, theme: localStorage.getItem("limctl-theme") || "auto",
 };
 
 const applyTheme = () => { document.documentElement.dataset.theme = state.theme; };
@@ -94,7 +94,7 @@ function render() {
 function paint() {
   const next = state.overview ? views.shell(state, views[state.route.page](state)) : state.tried && !state.connected ? views.offline() : views.loading();
   const waiting = state.overview ? state.overview.approvals.length : 0;
-  document.title = waiting ? `(${waiting}) agctl` : "agctl";
+  document.title = waiting ? `(${waiting}) limctl` : "limctl";
   if (root.firstElementChild) morph(root.firstElementChild, next);
   else root.append(next);
   const room = $(".room:not([data-on])");
@@ -184,7 +184,7 @@ async function loadDiff(path) {
 
 function setPanel(name) {
   state.panel = state.panel === name ? null : name;
-  localStorage.setItem("agctl-panel", state.panel ?? "");
+  localStorage.setItem("limctl-panel", state.panel ?? "");
   render();
   if (state.panel === "files") loadFiles();
 }
@@ -240,7 +240,7 @@ function sure(title, text, yes) {
 
 const accessNotes = {
   "claude-code": ["Reads and searches the workspace. Cannot run commands.", "Also edits files without asking. Cannot run commands.",
-    "Also runs commands, each only after you approve it. They run in agctl's sandbox: this workspace, no network.", "Also runs commands, each only after you approve it. They run directly on this computer with your full permissions."],
+    "Also runs commands, each only after you approve it. They run in limctl's sandbox: this workspace, no network.", "Also runs commands, each only after you approve it. They run directly on this computer with your full permissions."],
   codex: ["Runs commands without asking, in Codex's own sandbox: they cannot write or use the network. Asks before changing files.",
     "Not available for Codex. It would run commands without asking, and they could leave files, such as a nested .git, .claude or .mcp.json, that other programs on this computer then act on.",
     "Claude Code only.", "Not available for Codex, for the same reason as Edit files."],
@@ -383,7 +383,7 @@ const actions = {
     render();
     try { await api(`/quotas/${id}/read`, {}); } catch (e) { state.readErrors[id] = e.message; } finally { state.reading.delete(id); render(); }
   },
-  "clear-claude": async () => (await sure("Clear Claude readings?", "If you switched accounts, first close the Claude Code sessions that still use the old one, or they will bring its numbers back.\n\nNew numbers come with the next answer. This deletes agctl's own readings only. No setting of Claude Code changes.", "Clear readings") ? api("/claude-readings/clear", {}) : null),
+  "clear-claude": async () => (await sure("Clear Claude readings?", "If you switched accounts, first close the Claude Code sessions that still use the old one, or they will bring its numbers back.\n\nNew numbers come with the next answer. This deletes limctl's own readings only. No setting of Claude Code changes.", "Clear readings") ? api("/claude-readings/clear", {}) : null),
   "notify-test": () => { notify.test(); state.tested = true; render(); },
   notify: async () => { await notify.toggle(); state.notify = notify.state(); render(); },
   panel: setPanel,
@@ -392,7 +392,7 @@ const actions = {
   theme: () => actions["set-theme"]({ auto: "light", light: "dark", dark: "auto" }[state.theme] ?? "auto"),
   "set-theme": (theme) => {
     state.theme = theme;
-    localStorage.setItem("agctl-theme", state.theme);
+    localStorage.setItem("limctl-theme", state.theme);
     applyTheme();
     render();
   },

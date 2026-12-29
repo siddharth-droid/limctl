@@ -1,5 +1,5 @@
 #!/bin/sh
-# Puts the page about agctl together in dist/site.
+# Puts the page about limctl together in dist/site.
 set -eu
 cd "$(dirname "$0")/.."
 web=supervisor/internal/api/web out=dist/site

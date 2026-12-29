@@ -9,7 +9,7 @@ import (
 // Tests runs a package's tests with folders of their own. Nothing a test starts may find the developer's installation,
 // logins or settings, whatever the test forgets to set. If that cannot be made sure, no test runs.
 func Tests(run func() int) int {
-	home, err := os.MkdirTemp("", "agctl-test-home-")
+	home, err := os.MkdirTemp("", "limctl-test-home-")
 	if err != nil {
 		panic(err)
 	}

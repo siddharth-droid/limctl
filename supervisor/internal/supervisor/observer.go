@@ -237,7 +237,7 @@ func (s *Supervisor) SetClaudeStatus(on bool) error {
 // watchWindows keeps the helper running for as long as the supervisor lives.
 func (s *Supervisor) watchWindows() {
 	if _, err := os.Stat(s.cfg.WindowsHelper); s.cfg.WindowsHelper == "" || err != nil {
-		s.observer.lose(observe.HostWindows, "off", "The Windows helper, agctl-winobserve.exe, is not next to agctl.")
+		s.observer.lose(observe.HostWindows, "off", "The Windows helper, limctl-winobserve.exe, is not next to limctl.")
 		return
 	}
 	// Pdeathsig, below, fires when the starting thread ends, so that thread must last as long as the helper.
@@ -304,7 +304,7 @@ func (s *Supervisor) runHelper() error {
 			return errors.New("The Windows helper sent something unreadable.")
 		}
 		if r.Protocol != observe.Protocol {
-			return errors.New("The Windows helper is from another version of agctl. Install agctl again, so that both programs come from the same archive, and restart it.")
+			return errors.New("The Windows helper is from another version of limctl. Install limctl again, so that both programs come from the same archive, and restart it.")
 		}
 		silence.Reset(helperSilence)
 		if r.Error != "" {
@@ -390,7 +390,7 @@ func (s *Supervisor) ReadQuota(ctx context.Context, provider string) error {
 	switch provider {
 	case Codex, Antigravity:
 	case Claude:
-		return invalid("Claude Code cannot be asked for its limits. It shows them to its status line, see: agctl claude-limits")
+		return invalid("Claude Code cannot be asked for its limits. It shows them to its status line, see: limctl claude-limits")
 	default:
 		return invalid("unknown provider")
 	}

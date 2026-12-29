@@ -31,7 +31,7 @@ func withHelper(t *testing.T, script string) (*env, string) {
 	t.Helper()
 	root := newRoot(t, "20ms")
 	cfg := testConfig(root)
-	cfg.Discover, cfg.WindowsHelper = true, filepath.Join(root, "bin", "agctl-winobserve.exe")
+	cfg.Discover, cfg.WindowsHelper = true, filepath.Join(root, "bin", "limctl-winobserve.exe")
 	if err := os.WriteFile(cfg.WindowsHelper, []byte("#!/bin/sh\n"+strings.ReplaceAll(script, "ROOT", root)), 0o700); err != nil {
 		t.Fatal(err)
 	}

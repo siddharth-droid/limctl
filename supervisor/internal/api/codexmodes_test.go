@@ -224,7 +224,7 @@ func TestSupervisorKilledWhileCopying(t *testing.T) {
 	}
 	files, _ := os.ReadDir(root + "/repo/out")
 	for _, f := range files {
-		if b, _ := os.ReadFile(root + "/repo/out/" + f.Name()); len(b) == 0 || b[len(b)-1] != '\n' || strings.HasPrefix(f.Name(), ".agctl") {
+		if b, _ := os.ReadFile(root + "/repo/out/" + f.Name()); len(b) == 0 || b[len(b)-1] != '\n' || strings.HasPrefix(f.Name(), ".limctl") {
 			t.Errorf("%s: %q", f.Name(), b)
 		}
 	}

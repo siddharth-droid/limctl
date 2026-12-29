@@ -11,10 +11,10 @@ version=${1:?usage: scripts/release.sh [--personal] VERSION}
 root=$(cd "$(dirname "$0")/.." && pwd)
 if [ "$personal" -eq 1 ]; then
 	build_version=$version-personal
-	name=agctl-$build_version-linux-amd64
+	name=limctl-$build_version-linux-amd64
 else
 	build_version=$version
-	name=agctl-$version-linux-amd64
+	name=limctl-$version-linux-amd64
 fi
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -31,15 +31,15 @@ fi
 cd "$root/supervisor"
 export CGO_ENABLED=0 GOARCH=amd64 GOFLAGS="-mod=readonly -buildvcs=false" GOPROXY=off
 flags="-s -w -X agent-supervisor/internal/build.Version=$build_version"
-GOOS=linux go build -trimpath -ldflags "$flags" -o "$out/agctl" ./cmd/agctl
-GOOS=windows go build -trimpath -ldflags "$flags" -o "$out/agctl-winobserve.exe" ./cmd/agctl-winobserve
+GOOS=linux go build -trimpath -ldflags "$flags" -o "$out/limctl" ./cmd/limctl
+GOOS=windows go build -trimpath -ldflags "$flags" -o "$out/limctl-winobserve.exe" ./cmd/limctl-winobserve
 
 # The licences of everything that is inside the two programs.
 {
-	echo "agctl contains the software below, under these licences."
+	echo "limctl contains the software below, under these licences."
 	printf '\n==== The Go standard library ====\n\n'
 	cat "$(go env GOROOT)/LICENSE"
-	for p in "$out/agctl" "$out/agctl-winobserve.exe"; do go version -m "$p" | awk '$1 == "dep" { print $2 "@" $3 }'; done | sort -u | while read -r m; do
+	for p in "$out/limctl" "$out/limctl-winobserve.exe"; do go version -m "$p" | awk '$1 == "dep" { print $2 "@" $3 }'; done | sort -u | while read -r m; do
 		dir=$(go list -m -f '{{.Dir}}' "${m%@*}")
 		printf '\n==== %s ====\n\n' "$m"
 		found=
@@ -51,11 +51,11 @@ GOOS=windows go build -trimpath -ldflags "$flags" -o "$out/agctl-winobserve.exe"
 } >"$out/THIRD_PARTY_LICENSES"
 cp "$root/scripts/install.sh" "$root/LICENSE" "$root/README.md" "$out/"
 if [ "$personal" -eq 1 ]; then
-	echo "Personal build of agctl $version, for the author's own use. Please get a release instead." >"$out/PERSONAL_BUILD_DO_NOT_SHARE.txt"
+	echo "Personal build of limctl $version, for the author's own use. Please get a release instead." >"$out/PERSONAL_BUILD_DO_NOT_SHARE.txt"
 	chmod 644 "$out/PERSONAL_BUILD_DO_NOT_SHARE.txt"
 fi
 chmod 644 "$out/README.md" "$out/LICENSE" "$out/THIRD_PARTY_LICENSES"
-chmod 755 "$out/agctl" "$out/install.sh"
+chmod 755 "$out/limctl" "$out/install.sh"
 tar -C "$work" --sort=name --owner=0 --group=0 --numeric-owner --mtime="@0" -czf "$root/dist/$name.tar.gz" "$name"
 cd "$root/dist"
 sha256sum "$name.tar.gz" >"$name.tar.gz.sha256"

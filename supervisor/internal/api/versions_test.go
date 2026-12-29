@@ -54,7 +54,7 @@ func TestUnreadableReadingsAreExplained(t *testing.T) {
 	_ = os.WriteFile(root+"/line", []byte(`{"protocol":2,"agents":[],"limits_on":true,"limits":`+good(70)+`}`), 0o600)
 	_ = os.WriteFile(cfg.WindowsHelper, []byte("#!/bin/sh\nwhile :; do cat "+root+"/line; echo; sleep 0.1; done\n"), 0o700)
 	e := open(t, cfg, root)
-	in, _ := supervisor.LimitsInstall(root+"/state", root+"/bin/agctl")
+	in, _ := supervisor.LimitsInstall(root+"/state", root+"/bin/limctl")
 	_ = os.WriteFile(in.Limits, []byte(good(20)), 0o600)
 	e.sup.Rescan()
 	read := func() string {
@@ -88,7 +88,7 @@ func TestUnreadableReadingsAreExplained(t *testing.T) {
 	}
 }
 
-// Claude Code may be renewing its login when agctl stops. It must be asked to end, and get the time for it.
+// Claude Code may be renewing its login when limctl stops. It must be asked to end, and get the time for it.
 func TestClaudeIsNotCutOff(t *testing.T) {
 	t.Parallel()
 	root := newRoot(t, "20ms")
@@ -148,7 +148,7 @@ func TestReadingsOfTheFirstAlpha(t *testing.T) {
 		t.Fatalf("stored by the old one: %s, read as %s", b, used())
 	}
 	self, _ := os.Executable()
-	own := t.TempDir() + "/agctl"
+	own := t.TempDir() + "/limctl"
 	_ = os.WriteFile(own, []byte("#!/bin/sh\nTEST_ROLE=statusline exec '"+self+"' \"$@\"\n"), 0o700)
 	statusLine(t, own, file, 30, 0) // an idle session repeats an old number
 	if used() != "35 40 " {
@@ -176,7 +176,7 @@ func TestOldHelperWithNewSupervisor(t *testing.T) {
 	oldAgctl(t)
 	e := withRealHelper(t, os.Getenv("AGSUP_OLD_HELPER"))
 	e.wait("the difference", func() bool { return e.observed().Windows.State == "lost" })
-	if r := e.observed().Windows.Reason; !strings.Contains(r, "another version of agctl") || !strings.Contains(r, "same archive") {
+	if r := e.observed().Windows.Reason; !strings.Contains(r, "another version of limctl") || !strings.Contains(r, "same archive") {
 		t.Errorf("%q", r)
 	}
 	if n := len(e.overview().Quotas); n != 0 {
@@ -211,7 +211,7 @@ func TestNewHelperWithOldSupervisor(t *testing.T) {
 	}
 	defer func() { _ = c.Process.Signal(syscall.SIGTERM); _ = c.Wait() }()
 	var body string
-	for end := time.Now().Add(20 * time.Second); !strings.Contains(body, "another version of agctl") && time.Now().Before(end); time.Sleep(200 * time.Millisecond) {
+	for end := time.Now().Add(20 * time.Second); !strings.Contains(body, "another version of limctl") && time.Now().Before(end); time.Sleep(200 * time.Millisecond) {
 		token, _ := os.ReadFile(filepath.Join(root, "state", "api-token"))
 		r, _ := http.NewRequest("GET", "http://127.0.0.1:7793/api/v1/overview", nil)
 		r.Header.Set("Authorization", "Bearer "+strings.TrimSpace(string(token)))
@@ -221,7 +221,7 @@ func TestNewHelperWithOldSupervisor(t *testing.T) {
 			body = string(b)
 		}
 	}
-	if !strings.Contains(body, "another version of agctl") {
+	if !strings.Contains(body, "another version of limctl") {
 		t.Errorf("the old supervisor says nothing: %.600s", body)
 	}
 }

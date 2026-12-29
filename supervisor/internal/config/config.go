@@ -1,4 +1,4 @@
-// Package config reads the user's settings, so that starting agctl needs no flags.
+// Package config reads the user's settings, so that starting limctl needs no flags.
 package config
 
 import (

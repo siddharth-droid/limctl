@@ -38,7 +38,7 @@ export function settings(state) {
       row("save", "Save new conversations on this computer", "They stay in one local file, with recognisable secrets removed. Anything else is stored as written.", toggle("save", "save-default", o.preferences.save_conversations),
         !o.preferences.save_conversations && h("p.dim", "Off: conversations are kept in memory only, and disappear when the supervisor stops."))),
     h("section.settings", { "data-key": "detect" }, h("h2", "Agents started elsewhere"), detection(o)),
-    h("section.settings", { "data-key": "browser" }, h("h2", "This browser"), row("out", "Sign out", h("span", "Get a new code with ", h("code", `agctl login${o.demo ? " --demo" : ""}`), "."), h("button.small", { type: "button", "data-do": "sign-out" }, "Sign out"))),
-    h("p.version", `agctl ${o.version}`),
+    h("section.settings", { "data-key": "browser" }, h("h2", "This browser"), row("out", "Sign out", h("span", "Get a new code with ", h("code", `limctl login${o.demo ? " --demo" : ""}`), "."), h("button.small", { type: "button", "data-do": "sign-out" }, "Sign out"))),
+    h("p.version", `limctl ${o.version}`),
   ];
 }

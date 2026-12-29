@@ -25,7 +25,7 @@ func limitsDir() string {
 		home, _ := os.UserHomeDir()
 		dir = filepath.Join(home, "AppData", "Local")
 	}
-	return filepath.Join(dir, "agctl")
+	return filepath.Join(dir, "limctl")
 }
 
 func limitsInstall() claudelimits.Install {
@@ -35,7 +35,7 @@ func limitsInstall() claudelimits.Install {
 		home, _ := os.UserHomeDir()
 		claude = filepath.Join(home, ".claude")
 	}
-	return claudelimits.Install{Settings: filepath.Join(claude, "settings.json"), Program: filepath.Join(dir, "agctl-winobserve.exe"),
+	return claudelimits.Install{Settings: filepath.Join(claude, "settings.json"), Program: filepath.Join(dir, "limctl-winobserve.exe"),
 		Limits: filepath.Join(dir, "claude-limits.json"), Record: filepath.Join(dir, "claude-status-line.json"), Flag: " --windows", Shell: hasGitBash()}
 }
 

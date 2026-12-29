@@ -40,7 +40,7 @@ export class Notices {
   }
 }
 
-const LEVEL = "agctl-notify-level", TOLD = "agctl-notify-told", DEFAULT = 80;
+const LEVEL = "limctl-notify-level", TOLD = "limctl-notify-told", DEFAULT = 80;
 export const level = () => { const n = Number(globalThis.localStorage?.getItem(LEVEL)); return n >= 1 && n <= 100 ? n : DEFAULT; };
 export function setLevel(n) {
   localStorage.setItem(LEVEL, String(n));
@@ -51,7 +51,7 @@ export function setLevel(n) {
 const memory = () => { try { return JSON.parse(localStorage.getItem(TOLD)) ?? {}; } catch { return {}; } };
 let settled = false; // whether what was already over the level when notifications began has been noted
 
-const KEY = "agctl-notify", shown = new Map(), notices = new Notices();
+const KEY = "limctl-notify", shown = new Map(), notices = new Notices();
 const supported = () => "Notification" in globalThis;
 
 export const state = () => (!supported() ? "unsupported" : Notification.permission === "denied" ? "blocked" : localStorage.getItem(KEY) === "on" && Notification.permission === "granted" ? "on" : "off");
@@ -65,7 +65,7 @@ export async function toggle() {
 /** The browser cannot tell whether the system hides its notifications, so let the person see for themselves. */
 export function test() {
   if (state() !== "on") return;
-  const note = new Notification("agctl test", { body: "Notifications work.", tag: `test:${Date.now()}` });
+  const note = new Notification("limctl test", { body: "Notifications work.", tag: `test:${Date.now()}` });
   note.onclick = () => { focus(); note.close(); };
 }
 

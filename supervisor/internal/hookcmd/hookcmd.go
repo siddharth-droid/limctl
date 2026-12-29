@@ -1,4 +1,4 @@
-// Package hookcmd implements `agctl hook`, which Claude Code runs for each lifecycle hook.
+// Package hookcmd implements `limctl hook`, which Claude Code runs for each lifecycle hook.
 package hookcmd
 
 import (
@@ -38,7 +38,7 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		err = json.Unmarshal(raw, &cfg)
 	}
 	if err != nil {
-		fmt.Fprintf(stderr, "agctl hook: cannot read configuration: %v\n", err)
+		fmt.Fprintf(stderr, "limctl hook: cannot read configuration: %v\n", err)
 		return 2
 	}
 
@@ -63,7 +63,7 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		OccurredAtUTC: time.Now().UTC().Format(time.RFC3339Nano), PID: os.Getpid(), Payload: payload,
 	}, 2*time.Second)
 	if err != nil && !errors.Is(err, ipc.ErrAckTimeout) {
-		fmt.Fprintf(stderr, "agctl hook: event not delivered: %v\n", err)
+		fmt.Fprintf(stderr, "limctl hook: event not delivered: %v\n", err)
 	}
 	return 0
 }
@@ -75,7 +75,7 @@ func gate(cfg claude.HookConfig, in []byte, stdout, stderr io.Writer) int {
 	}
 	var payload map[string]any
 	if json.Unmarshal(in, &p) != nil || json.Unmarshal(in, &payload) != nil || p.ToolName == "" {
-		fmt.Fprintln(stderr, "agctl hook: the tool call could not be read, so it was blocked")
+		fmt.Fprintln(stderr, "limctl hook: the tool call could not be read, so it was blocked")
 		return 2
 	}
 	slim := replay.ProjectHookPayload(payload)
@@ -100,7 +100,7 @@ func gate(cfg claude.HookConfig, in []byte, stdout, stderr io.Writer) int {
 	case err == nil && decision == ipc.Deny:
 		out["permissionDecision"], out["permissionDecisionReason"] = "deny", reason
 	default:
-		fmt.Fprintf(stderr, "agctl hook: no decision, so the tool was blocked: %v\n", err)
+		fmt.Fprintf(stderr, "limctl hook: no decision, so the tool was blocked: %v\n", err)
 		return 2
 	}
 	b, err := json.Marshal(map[string]any{"hookSpecificOutput": out})

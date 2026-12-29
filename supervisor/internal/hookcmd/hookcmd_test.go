@@ -25,7 +25,7 @@ func TestToolsAreBlockedWhenNobodyCanDecide(t *testing.T) {
 	}{
 		"command, no supervisor":      {[]string{"--config", cfg, "--event", "PreToolUse"}, call("Bash"), 2},
 		"writing, no supervisor":      {[]string{"--config", cfg, "--event", "PreToolUse"}, call("Write"), 2},
-		"command tool, no supervisor": {[]string{"--config", cfg, "--event", "PreToolUse"}, call("mcp__agctl__run"), 2},
+		"command tool, no supervisor": {[]string{"--config", cfg, "--event", "PreToolUse"}, call("mcp__limctl__run"), 2},
 		"unknown tool, no supervisor": {[]string{"--config", cfg, "--event", "PreToolUse"}, call("SomethingNew"), 2},
 		"unreadable input":            {[]string{"--config", cfg, "--event", "PreToolUse"}, "{", 2},
 		"no tool name":                {[]string{"--config", cfg, "--event", "PreToolUse"}, "{}", 2},

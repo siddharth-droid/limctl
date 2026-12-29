@@ -21,7 +21,7 @@ func prepareDemo(cfg *supervisor.Config) error {
 		}
 	}
 	for _, name := range []string{"claude", "codex"} {
-		script := fmt.Sprintf("#!/bin/sh\nexec '%s' fake-%s \"$@\"\n", strings.ReplaceAll(cfg.AgctlBin, "'", `'\''`), name)
+		script := fmt.Sprintf("#!/bin/sh\nexec '%s' fake-%s \"$@\"\n", strings.ReplaceAll(cfg.LimctlBin, "'", `'\''`), name)
 		if err := os.WriteFile(filepath.Join(bin, name), []byte(script), 0o700); err != nil {
 			return err
 		}

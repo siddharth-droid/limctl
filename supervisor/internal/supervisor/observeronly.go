@@ -19,7 +19,7 @@ import (
 
 // ErrObserverOnly is the answer to every request that would start, continue, steer or stop an agent, or decide
 // about one, when the supervisor runs as an observer.
-var ErrObserverOnly = errors.New("agctl is running as an observer: it cannot start, resume or control agents, or approve anything")
+var ErrObserverOnly = errors.New("limctl is running as an observer: it cannot start, resume or control agents, or approve anything")
 
 // ObserverOnly reports whether this supervisor only watches. It is decided once, when it opens. Then it has no
 // runtime to start an agent with, no channel on which an agent could ask it for anything, and no approvals.
@@ -29,9 +29,9 @@ type LimitsSource struct {
 	On       bool       `json:"on"`
 	Reading  bool       `json:"reading"`             // there has been one since they were cleared
 	JumpedAt *time.Time `json:"jumped_at,omitempty"` // a report did not fit the one before
-	// Problem says why nothing new can be read: "newer", stored by a later version of agctl, "damaged" or "unreadable".
+	// Problem says why nothing new can be read: "newer", stored by a later version of limctl, "damaged" or "unreadable".
 	Problem string `json:"problem,omitempty"`
-	// DamagedAt is when agctl set a damaged file aside and started anew.
+	// DamagedAt is when limctl set a damaged file aside and started anew.
 	DamagedAt *time.Time `json:"damaged_at,omitempty"`
 }
 
@@ -43,7 +43,7 @@ type Setup struct {
 }
 
 // LimitsInstall says where Claude Code's limits are read from on this side.
-func LimitsInstall(stateDir, agctl string) (claudelimits.Install, error) {
+func LimitsInstall(stateDir, limctl string) (claudelimits.Install, error) {
 	claude := os.Getenv("CLAUDE_CONFIG_DIR")
 	if claude == "" {
 		home, err := os.UserHomeDir()
@@ -56,7 +56,7 @@ func LimitsInstall(stateDir, agctl string) (claudelimits.Install, error) {
 	if err != nil {
 		return claudelimits.Install{}, err
 	}
-	return claudelimits.Install{Settings: filepath.Join(claude, "settings.json"), Program: agctl, Limits: filepath.Join(stateDir, "claude-limits.json"),
+	return claudelimits.Install{Settings: filepath.Join(claude, "settings.json"), Program: limctl, Limits: filepath.Join(stateDir, "claude-limits.json"),
 		Record: filepath.Join(filepath.Dir(conf), "claude-status-line.json"), Shell: true}, nil
 }
 
@@ -95,7 +95,7 @@ func (s *Supervisor) Setup() Setup {
 
 // readOwnLimits looks at the reading of Claude Code on this side.
 func (s *Supervisor) readOwnLimits() {
-	in, err := LimitsInstall(s.cfg.StateDir, s.cfg.AgctlBin)
+	in, err := LimitsInstall(s.cfg.StateDir, s.cfg.LimctlBin)
 	if err != nil || s.cfg.Demo {
 		return
 	}
@@ -182,11 +182,11 @@ type limitsState struct {
 	lower    map[string]float64 // limits of which the value is uncertain, with the lower one that was reported
 }
 
-// ClearClaudeReadings forgets every reading of Claude Code's limits, here and on Windows. It touches agctl's own
+// ClearClaudeReadings forgets every reading of Claude Code's limits, here and on Windows. It touches limctl's own
 // data only, and no setting of Claude Code.
 func (s *Supervisor) ClearClaudeReadings(ctx context.Context) error {
 	now := time.Now()
-	in, err := LimitsInstall(s.cfg.StateDir, s.cfg.AgctlBin)
+	in, err := LimitsInstall(s.cfg.StateDir, s.cfg.LimctlBin)
 	if err != nil {
 		return err
 	}

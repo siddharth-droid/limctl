@@ -62,7 +62,7 @@ func BuildArgs(cfg RunConfig) []string {
 
 type RunConfig struct {
 	ClaudeBin           string
-	AgctlBin            string
+	LimctlBin           string
 	SocketPath          string
 	SocketToken         string
 	RunDir              string // private directory for this session's hook files; required
@@ -107,7 +107,7 @@ type RunResult struct {
 	Err             error
 }
 
-// HookConfig tells `agctl hook` where to deliver events. It lives in a private file so that the token
+// HookConfig tells `limctl hook` where to deliver events. It lives in a private file so that the token
 // appears neither in the workspace nor on a command line.
 type HookConfig struct {
 	Socket      string `json:"socket"`
@@ -146,7 +146,7 @@ func writeHookSettings(cfg RunConfig) (string, error) {
 		entry := map[string]any{"hooks": []map[string]any{{
 			"timeout": int(cfg.GateTimeout.Seconds()) + 60,
 			"type":    "command",
-			"command": fmt.Sprintf("%s hook --config %s --event %s", shellQuote(cfg.AgctlBin), shellQuote(hookFile), ev),
+			"command": fmt.Sprintf("%s hook --config %s --event %s", shellQuote(cfg.LimctlBin), shellQuote(hookFile), ev),
 		}}}
 		if strings.Contains(ev, "ToolUse") {
 			entry["matcher"] = "*"
@@ -156,10 +156,10 @@ func writeHookSettings(cfg RunConfig) (string, error) {
 	return write("settings.json", map[string]any{"hooks": hooks})
 }
 
-// writeCommandTool describes `agctl mcp` to Claude Code. It is started directly, not through a shell.
+// writeCommandTool describes `limctl mcp` to Claude Code. It is started directly, not through a shell.
 func writeCommandTool(cfg RunConfig) (string, error) {
-	b, err := json.Marshal(map[string]any{"mcpServers": map[string]any{"agctl": map[string]any{
-		"command": cfg.AgctlBin, "args": []string{"mcp", "--config", filepath.Join(cfg.RunDir, "hook.json")},
+	b, err := json.Marshal(map[string]any{"mcpServers": map[string]any{"limctl": map[string]any{
+		"command": cfg.LimctlBin, "args": []string{"mcp", "--config", filepath.Join(cfg.RunDir, "hook.json")},
 	}}})
 	if err != nil {
 		return "", err
@@ -318,7 +318,7 @@ func (r *Run) checkTools(line []byte) (done bool, problem string) {
 		missing = append(missing, t)
 	}
 	for _, s := range f.Servers {
-		if !r.cfg.CommandTool || s.Name != "agctl" {
+		if !r.cfg.CommandTool || s.Name != "limctl" {
 			extra = append(extra, "server "+s.Name)
 		}
 	}

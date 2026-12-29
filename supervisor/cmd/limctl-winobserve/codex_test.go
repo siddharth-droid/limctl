@@ -39,7 +39,7 @@ func TestMain(m *testing.M) {
 			os.Exit(1)
 		}
 	case os.Getenv("TEST_ROLE") == "version":
-		fmt.Println("agctl", os.Getenv("TEST_VERSION"), "windows/amd64")
+		fmt.Println("limctl", os.Getenv("TEST_VERSION"), "windows/amd64")
 	case os.Getenv("TEST_ROLE") == "check":
 		if realplaces.Isolated() != nil {
 			os.Exit(1)
@@ -83,7 +83,7 @@ func TestInstalledCopyIsReplacedOnlyByAnUpgrade(t *testing.T) {
 	was := build.Version
 	t.Cleanup(func() { build.Version = was })
 	for installed, ours := range map[string]string{"0.4.1-alpha.2": "0.4.1-alpha.1", "0.4.1-alpha.1": "0.4.1-dev"} {
-		copied := filepath.Join(t.TempDir(), "agctl-winobserve.exe")
+		copied := filepath.Join(t.TempDir(), "limctl-winobserve.exe")
 		if err := os.WriteFile(copied, append(slices.Clone(b), ' '), 0o755); err != nil { // the same, but not the same bytes
 			t.Fatal(err)
 		}
@@ -104,7 +104,7 @@ func TestInstalledCopyIsReplacedOnlyByAnUpgrade(t *testing.T) {
 
 	// A personal build accepts the matching release and later releases as upgrades, and never replaces the matching release.
 	for _, newer := range []string{"0.4.1-alpha.2", "0.4.1-alpha.3", "0.4.1-alpha.10", "0.4.1"} {
-		p := filepath.Join(t.TempDir(), "agctl-winobserve.exe")
+		p := filepath.Join(t.TempDir(), "limctl-winobserve.exe")
 		if err := os.WriteFile(p, append(slices.Clone(b), ' '), 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -118,7 +118,7 @@ func TestInstalledCopyIsReplacedOnlyByAnUpgrade(t *testing.T) {
 			t.Errorf("0.4.1-alpha.2-personal was not replaced by %s", newer)
 		}
 	}
-	rel := filepath.Join(t.TempDir(), "agctl-winobserve.exe")
+	rel := filepath.Join(t.TempDir(), "limctl-winobserve.exe")
 	if err := os.WriteFile(rel, append(slices.Clone(b), ' '), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -136,7 +136,7 @@ func TestInstalledCopyIsReplacedOnlyByAnUpgrade(t *testing.T) {
 	t.Setenv("TEST_ROLE", "version")
 	t.Setenv("TEST_VERSION", "0.4.1-alpha.1")
 	build.Version = "0.4.1-alpha.1"
-	sameDiff := filepath.Join(t.TempDir(), "agctl-winobserve.exe")
+	sameDiff := filepath.Join(t.TempDir(), "limctl-winobserve.exe")
 	if err := os.WriteFile(sameDiff, append(slices.Clone(b), ' '), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -148,7 +148,7 @@ func TestInstalledCopyIsReplacedOnlyByAnUpgrade(t *testing.T) {
 	}
 
 	// Normal reinstall of the same release (identical bytes) succeeds and keeps the copy intact.
-	sameExact := filepath.Join(t.TempDir(), "agctl-winobserve.exe")
+	sameExact := filepath.Join(t.TempDir(), "limctl-winobserve.exe")
 	if err := os.WriteFile(sameExact, b, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -160,7 +160,7 @@ func TestInstalledCopyIsReplacedOnlyByAnUpgrade(t *testing.T) {
 	}
 
 	// Repairing a damaged or missing copy of the same release still works.
-	damaged := filepath.Join(t.TempDir(), "agctl-winobserve.exe")
+	damaged := filepath.Join(t.TempDir(), "limctl-winobserve.exe")
 	if err := os.WriteFile(damaged, []byte("damaged"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -170,7 +170,7 @@ func TestInstalledCopyIsReplacedOnlyByAnUpgrade(t *testing.T) {
 	if after, _ := os.ReadFile(damaged); !bytes.Equal(after, b) {
 		t.Errorf("damaged copy was not repaired")
 	}
-	missing := filepath.Join(t.TempDir(), "agctl-winobserve.exe")
+	missing := filepath.Join(t.TempDir(), "limctl-winobserve.exe")
 	if err := refreshCopy(missing); err != nil {
 		t.Fatalf("repair missing: %v", err)
 	}

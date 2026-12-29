@@ -67,7 +67,7 @@ function limitRow(q, o, reading) {
     h("div.fresh", h("div", h(q.stale ? "small.stale" : "small", `${q.stale ? "Stale, read" : "Read"} ${f.ago(q.observed_at)}`),
       ahead && h("small.fast", "Used faster than time passes"), q.reset_passed && h("small", canRead(q.provider, o) ? "Read again for the new number" : "No reading since")),
     readable && iconButton("refresh", `Read ${f.providerName(q.provider)} now`, { "data-do": "read-quota", "data-arg": q.provider, disabled: reading.has(q.provider), "data-busy": reading.has(q.provider) })),
-    unsure(q) && h("p.note", "A session reported a lower number, and agctl cannot tell which one is newer. The next answer in that session settles it."));
+    unsure(q) && h("p.note", "A session reported a lower number, and limctl cannot tell which one is newer. The next answer in that session settles it."));
 }
 
 function band(seconds, list, o, reading) {
@@ -90,24 +90,24 @@ function source(id, o, reading, error) {
   if (id === "claude-code") {
     const on = o.setup.claude_limits, sides = [["wsl", `Claude Code in ${wslName(o)}`, ""], ...(o.setup.wsl && (o.setup.windows_helper && o.external.windows.state === "live" || on.windows.on || on.windows.jumped_at || f.readingProblem(on.windows, "")) ? [["windows", "Claude Code on Windows", " --windows"]] : [])];
     for (const [k, name, flag] of sides) {
-      if (on[k].jumped_at) warn.push(`${name}: on ${f.dateTime(on[k].jumped_at)} a session reported other reset times while a limit was still running. The provider may have reset a limit early, or two accounts are in use. Shown are the latest numbers that agctl can be sure of. If you switched accounts, close the sessions of the old one, then clear the readings.`);
+      if (on[k].jumped_at) warn.push(`${name}: on ${f.dateTime(on[k].jumped_at)} a session reported other reset times while a limit was still running. The provider may have reset a limit early, or two accounts are in use. Shown are the latest numbers that limctl can be sure of. If you switched accounts, close the sessions of the old one, then clear the readings.`);
       const why = f.readingProblem(on[k], flag);
       if (why) warn.push(`${name}: ${why}`);
-      if (!on[k].on) (has ? lines : show).push(h("p", `${name}: off. Turn it on with `, command(`agctl claude-limits on${flag}`), " It shows the one setting it changes and asks first."));
+      if (!on[k].on) (has ? lines : show).push(h("p", `${name}: off. Turn it on with `, command(`limctl claude-limits on${flag}`), " It shows the one setting it changes and asks first."));
       else if (!on[k].reading && !on[k].problem) (has ? lines : show).push(h("p", `${name}: on. The numbers come with the next answer in a terminal session.`));
     }
     if (new Set(list.map((q) => q.account)).size > 1) show.push(h("p", "Shown apart, because Claude Code does not say whether these are the same account."));
-    lines.push(h("p", "Claude Code tells its status line these numbers in terminal sessions with a Pro or Max plan. It does not say which account they belong to, or when they were measured. The time shown is when agctl received a number."));
+    lines.push(h("p", "Claude Code tells its status line these numbers in terminal sessions with a Pro or Max plan. It does not say which account they belong to, or when they were measured. The time shown is when limctl received a number."));
   } else if (id === "codex") {
     const a = f.codexAdvice(o);
     warn.push(...a.urgent);
     if (a.notice) (needsNotice(id, o) ? warn : lines).push(needsNotice(id, o) ? a.notice : h("p", a.notice));
     lines.push(...a.lines.filter((l) => !a.urgent.includes(l)).map((l) => h("p", l)));
-    if (has || read) show.push(h("p", "agctl shows the percentage used; Codex's /status shows the percentage left."));
+    if (has || read) show.push(h("p", "limctl shows the percentage used; Codex's /status shows the percentage left."));
     if (!read && !has) state = warn.length ? "Cannot be read here" : "Not found here";
   } else {
     if (o.setup.windows_helper) lines.push(h("p", "Reading runs agy usage on Windows. No model runs, and it takes about ten seconds."));
-    else { state = "Cannot be read here"; show.push(h("p", o.setup.wsl ? "Needs the Windows helper, agctl-winobserve.exe, next to agctl." : "Only Antigravity on Windows can be read, from WSL.")); }
+    else { state = "Cannot be read here"; show.push(h("p", o.setup.wsl ? "Needs the Windows helper, limctl-winobserve.exe, next to limctl." : "Only Antigravity on Windows can be read, from WSL.")); }
   }
   // Quiet when there is nothing to do or to know: it has a number, or it is not used here while another one is.
   const calm = (has || !read && id !== "claude-code" && o.quotas.length > 0) && !busy && !error && warn.length === 0;

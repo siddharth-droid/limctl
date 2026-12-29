@@ -151,7 +151,7 @@ func Start(ctx context.Context, st *store.SQLiteStore, cfg RunConfig) (*Session,
 		s.fail(fmt.Errorf("record process identity: %w", err))
 	}
 	s.tree = recovery.Track(s.res.PID)
-	s.call("initialize", map[string]any{"clientInfo": map[string]any{"name": "agctl", "version": "0.1.0"}})
+	s.call("initialize", map[string]any{"clientInfo": map[string]any{"name": "limctl", "version": "0.1.0"}})
 	go s.run(stdout)
 	return s, nil
 }
@@ -648,9 +648,9 @@ func (s *Session) serverRequest(id any, method string, params map[string]any) {
 	}()
 }
 
-// sayRefused tells the person about a change that agctl refused. Codex only learns that it was declined.
+// sayRefused tells the person about a change that limctl refused. Codex only learns that it was declined.
 func (s *Session) sayRefused(key, why string) {
-	s.cfg.Conversation.Say("codex:refused:"+key, conversation.Notice, "agctl refused a file change that Codex proposed, and nothing in it was applied: "+why+".")
+	s.cfg.Conversation.Say("codex:refused:"+key, conversation.Notice, "limctl refused a file change that Codex proposed, and nothing in it was applied: "+why+".")
 }
 
 func (s *Session) stateChange(key string, to schema.SessionState, outcome schema.TaskOutcome) {

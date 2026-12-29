@@ -50,4 +50,4 @@ func parse(v string) (out []int, ok bool) {
 	return out, true
 }
 
-func String() string { return fmt.Sprintf("agctl %s %s/%s", Version, runtime.GOOS, runtime.GOARCH) }
+func String() string { return fmt.Sprintf("limctl %s %s/%s", Version, runtime.GOOS, runtime.GOARCH) }

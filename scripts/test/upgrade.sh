@@ -1,18 +1,18 @@
 #!/bin/bash
 # Installs one archive over another in folders of their own, here and on Windows, uses both, and removes them again:
-#   upgrade.sh OLD.tar.gz NEW.tar.gz
+#   upgrade.sh OLD.tar.gz NEW.tar.gz      (both from 0.5.0 on: before that the program was called agctl)
 # It checks what a tester would do by hand, with the exact files. No real folder is used, see isolate.sh.
 set -u
 old=$(realpath "$1"); new=$(realpath "$2"); here=$(cd "$(dirname "$0")" && pwd)
-unpacked=$(mktemp -d /tmp/agctl-new.XXXXXX); tar xzf "$new" -C "$unpacked"
-. "$here/isolate.sh" "$(echo "$unpacked"/*/agctl-winobserve.exe)"
+unpacked=$(mktemp -d /tmp/limctl-new.XXXXXX); tar xzf "$new" -C "$unpacked"
+. "$here/isolate.sh" "$(echo "$unpacked"/*/limctl-winobserve.exe)"
 bad=0; ok() { echo "ok    $1"; }; no() { echo "FAIL  $1"; bad=1; }
 is() { if [ "$2" = "$3" ]; then ok "$1"; else no "$1: got '$2', want '$3'"; fi; }
 has() { case $2 in *"$3"*) ok "$1" ;; *) no "$1: '$3' is not in: $2" ;; esac; }
 hasnt() { case $2 in *"$3"*) no "$1: '$3' is in: $2" ;; *) ok "$1" ;; esac; }
 sum() { [ -f "$1" ] && sha256sum <"$1" | cut -c1-16 || echo absent; }
-A=$HOME/.local/bin/agctl; copy="$win_box/local/agctl/agctl-winobserve.exe"; wset="$win_box/user/.claude/settings.json"; lset=$HOME/.claude/settings.json
-wread="$win_box/local/agctl/claude-limits.json"; lread=$XDG_STATE_HOME/agent-supervisor/claude-limits.json
+A=$HOME/.local/bin/limctl; copy="$win_box/local/limctl/limctl-winobserve.exe"; wset="$win_box/user/.claude/settings.json"; lset=$HOME/.claude/settings.json
+wread="$win_box/local/limctl/claude-limits.json"; lread=$XDG_STATE_HOME/agent-supervisor/claude-limits.json
 export PATH=$HOME/.local/bin:/usr/bin:/bin
 install() { rm -rf "$box/unpack"; mkdir "$box/unpack"; (cd "$(dirname "$1")" && sha256sum -c "$(basename "$1").sha256" >/dev/null) && tar xzf "$1" -C "$box/unpack" && "$box"/unpack/*/install.sh >"$box/install.log"; }
 # What Claude Code sends to a status line. The shell runs the command from the settings, as Claude Code does.
@@ -47,7 +47,7 @@ for _ in $(seq 60); do sleep 0.5; case $(get overview) in *claude_status_line_wi
 o=$(get overview); has "page: here" "$o" claude_status_line_wsl; has "page: Windows" "$o" claude_status_line_windows
 has "page: Windows is watched" "$(echo "$o" | python3 -c 'import json,sys; print(json.load(sys.stdin)["external"]["windows"]["state"])')" live
 for _ in $(seq 20); do [ "$(sum "$copy")" != "$c0" ] && break; sleep 0.5; done
-is "Claude Code on Windows runs the new helper" "$(sum "$copy")" "$(sum "$HOME/.local/bin/agctl-winobserve.exe")"
+is "Claude Code on Windows runs the new helper" "$(sum "$copy")" "$(sum "$HOME/.local/bin/limctl-winobserve.exe")"
 is "own status line still shows" "$(lin a 9 36)" mine; win b 9 56
 s=$("$A" claude-limits); has "new reading, here" "$s" "36% used"; has "new reading, Windows" "$s" "56% used"
 kill "$(pgrep -f "^$A observe")"; wait; ok "observer ended"
@@ -60,10 +60,10 @@ install "$new"; cp "$box/l.json" "$lread"; cp "$box/w.json" "$wread"
 
 echo "== readings of a later version, and damaged ones"
 echo '{"version":9,"limits":{"five_hour":{"used_percent":0}}}' >"$lread"; cp "$lread" "$wread"; n0=$(sum "$lread")
-"$A" claude-limits on --yes --windows >/dev/null 2>&1; "$HOME/.local/bin/agctl-winobserve.exe" claude-limits on --yes >/dev/null 2>&1
+"$A" claude-limits on --yes --windows >/dev/null 2>&1; "$HOME/.local/bin/limctl-winobserve.exe" claude-limits on --yes >/dev/null 2>&1
 is "Claude Code goes on" "$(lin a 20 38)" mine; is "also on Windows" "$(win b 20 58)" ""
 is "kept, here" "$(sum "$lread")" "$n0"; is "kept, Windows" "$(sum "$wread")" "$n0"
-s=$("$A" claude-limits 2>&1); has "explained" "$s" "newer version of agctl"; hasnt "no invented number" "$s" "%"
+s=$("$A" claude-limits 2>&1); has "explained" "$s" "newer version of limctl"; hasnt "no invented number" "$s" "%"
 printf '{"version":3,"lim' >"$wread"; win b 21 59; s=$("$A" claude-limits status --windows)
 has "damaged: explained" "$s" "damaged"; has "damaged: started anew" "$s" "59% used"; is "damaged: kept" "$(cat "$wread.damaged")" '{"version":3,"lim'
 "$A" claude-limits clear >/dev/null; "$A" claude-limits clear --windows >/dev/null; has "cleared" "$("$A" claude-limits)" "no reading yet"

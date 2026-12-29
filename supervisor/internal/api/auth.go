@@ -16,8 +16,8 @@ import (
 	"time"
 )
 
-// Auth has two credentials. The CLI token is a private file that `agctl` reads. A browser gets its own
-// expiring token by entering a one-time code from `agctl login`.
+// Auth has two credentials. The CLI token is a private file that `limctl` reads. A browser gets its own
+// expiring token by entering a one-time code from `limctl login`.
 //
 // Browser tokens are sent in a header, not a cookie: cookies on localhost are shared by every port, so
 // a dev server started by an agent would receive them.
@@ -40,7 +40,7 @@ const (
 	codeTries       = 5
 )
 
-var errBadCode = errors.New("that code is wrong or has expired; run agctl login again")
+var errBadCode = errors.New("that code is wrong or has expired; run limctl login again")
 
 func randomToken() (string, error) {
 	b := make([]byte, 32)

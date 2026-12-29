@@ -210,7 +210,7 @@ func applyMigrations(ctx context.Context, db *sql.DB) error {
 	return migrateTo(ctx, db, len(migrations))
 }
 
-// OpenAt creates a database as an earlier version of agctl left it. Only tests need that.
+// OpenAt creates a database as an earlier version of limctl left it. Only tests need that.
 func OpenAt(ctx context.Context, path string, version int) (*sql.DB, error) {
 	db, err := sql.Open("sqlite", path)
 	if err != nil {

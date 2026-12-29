@@ -138,7 +138,7 @@ func (s *Supervisor) Attention(ctx context.Context, sessions []store.SessionReco
 		case "command_files_failed":
 			it.Title = "Some of a command's changes could not be copied"
 		case "command_copy_interrupted":
-			it.Title = "agctl stopped while copying a command's changes; the copy is incomplete"
+			it.Title = "limctl stopped while copying a command's changes; the copy is incomplete"
 		default:
 			continue
 		}

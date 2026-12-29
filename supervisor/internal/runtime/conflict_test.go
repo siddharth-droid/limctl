@@ -105,7 +105,7 @@ func TestWorkspaceChangesWinOverTheCommand(t *testing.T) {
 			if len(k.Failed) != 0 {
 				t.Errorf("failed: %v", k.Failed)
 			}
-			if left, _ := filepath.Glob(f.repo + "/p/.agctl-*"); len(left) != 0 {
+			if left, _ := filepath.Glob(f.repo + "/p/.limctl-*"); len(left) != 0 {
 				t.Errorf("left behind: %v", left)
 			}
 		})
@@ -203,7 +203,7 @@ func TestEditsAtTheLastMomentSurvive(t *testing.T) {
 			if want := map[bool]string{true: "", false: "user"}[c.edit == "delete"]; string(b) != want || strings.Join(k.Conflicts, "") != "f" {
 				t.Errorf("file %q, %+v", b, k)
 			}
-			if left, _ := filepath.Glob(f.repo + "/.agctl-*"); len(left) != 0 {
+			if left, _ := filepath.Glob(f.repo + "/.limctl-*"); len(left) != 0 {
 				t.Errorf("left behind: %v", left)
 			}
 		})
@@ -257,7 +257,7 @@ func TestSwappingAFolderNeverLeadsOutside(t *testing.T) {
 				// Removing what the copy itself had just made there is fine.
 				var kept []string
 				for _, p := range strings.Fields(before) {
-					if how == "link" || !strings.Contains(p, "/.agctl-") && p != "moved/other/" {
+					if how == "link" || !strings.Contains(p, "/.limctl-") && p != "moved/other/" {
 						kept = append(kept, p)
 					}
 				}
@@ -278,7 +278,7 @@ func TestSwappingAFolderNeverLeadsOutside(t *testing.T) {
 
 // TestHelperKeep is not a test. It is the process that TestKilledWhileKeeping kills.
 func TestHelperKeep(t *testing.T) {
-	at := os.Getenv("AGCTL_KILL_AT")
+	at := os.Getenv("LIMCTL_KILL_AT")
 	if at == "" {
 		t.Skip("only a helper for TestKilledWhileKeeping")
 	}
@@ -288,7 +288,7 @@ func TestHelperKeep(t *testing.T) {
 		Root           ident
 		Before         map[string]ident
 	}
-	must(t, json.Unmarshal([]byte(os.Getenv("AGCTL_LAYER")), &in))
+	must(t, json.Unmarshal([]byte(os.Getenv("LIMCTL_LAYER")), &in))
 	l.workspace, l.dir, l.root, l.before = in.Workspace, in.Dir, in.Root, in.Before
 	n := 0
 	testStep = func(string, string) {
@@ -324,7 +324,7 @@ func TestKilledWhileKeeping(t *testing.T) {
 		must(t, c.Wait())
 		in, _ := json.Marshal(map[string]any{"Workspace": c.Layer.workspace, "Dir": c.Layer.dir, "Root": c.Layer.root, "Before": c.Layer.before})
 		h := exec.Command(os.Args[0], "-test.run", "^TestHelperKeep$")
-		h.Env = append(os.Environ(), fmt.Sprintf("AGCTL_KILL_AT=%d", step), "AGCTL_LAYER="+string(in))
+		h.Env = append(os.Environ(), fmt.Sprintf("LIMCTL_KILL_AT=%d", step), "LIMCTL_LAYER="+string(in))
 		out, err := h.CombinedOutput()
 		var ee *exec.ExitError
 		if !errors.As(err, &ee) {
@@ -371,7 +371,7 @@ func TestKilledWhileKeeping(t *testing.T) {
 				}
 			}
 		}
-		if left := run(t, "find", f.repo, "-name", ".agctl-*"); left != "" {
+		if left := run(t, "find", f.repo, "-name", ".limctl-*"); left != "" {
 			t.Errorf("step %d: left behind: %s", step, left)
 		}
 		if _, err := os.Lstat(f.repo + "/.claude"); err == nil {

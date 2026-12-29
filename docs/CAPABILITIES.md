@@ -5,7 +5,7 @@ Updated 2026-12-29. The columns are independent; a tick in one implies nothing a
 - **Implemented**: code exists in this repository.
 - **Deterministic**: verified by offline tests here.
 - **Live provider**: exercised through this product with a real authenticated provider.
-- **Integrated**: reachable by running `agctl`.
+- **Integrated**: reachable by running `limctl`.
 - **Isolation verified**: enforcement confirmed from outside the sandbox with a positive control.
 
 | Capability | Implemented | Deterministic | Live provider | Integrated | Isolation verified |
@@ -25,7 +25,7 @@ Updated 2026-12-29. The columns are independent; a tick in one implies nothing a
 | Claude turn interrupt | **no**, not offered by headless Claude Code | no | no | no | n/a |
 | Stop an owned process | yes | yes | yes, both providers | yes | n/a |
 | End and verify leftover child processes | yes | yes | partly: checked, but none were left | yes | n/a |
-| Configuration file and `agctl setup` | yes | yes, `setup` checked by hand | n/a | yes | n/a |
+| Configuration file and `limctl setup` | yes | yes, `setup` checked by hand | n/a | yes | n/a |
 | Codex file-change approval: approve once | yes | yes, also with the real Codex binary and a fake model | yes | yes | n/a |
 | Codex file-change approval: decline, expiry | yes | yes, same | yes | yes | n/a |
 | Codex command approval | **no**: requests to leave its sandbox are refused | yes, the refusal, with the real Codex | no | no | n/a |
@@ -53,9 +53,9 @@ Updated 2026-12-29. The columns are independent; a tick in one implies nothing a
 | Codex in WSL and on Windows recognised as one account | yes | yes, simulated | **no** | yes | n/a |
 | Codex accounts of organisations (Business, Enterprise and others) | **no**: refused | yes, the refusal, for every plan name Codex 0.179.0 knows | no | yes | n/a |
 | Antigravity limits on request, without a turn | yes | yes | yes | yes | n/a |
-| Claude limits without a session of agctl, through its status line, opt-in | yes | yes, also with the real Claude Code on Linux and Windows and a scripted model | **yes in a Windows terminal**, against `/usage`. WSL and VS Code: unknown | yes, `agctl claude-limits` | n/a |
+| Claude limits without a session of limctl, through its status line, opt-in | yes | yes, also with the real Claude Code on Linux and Windows and a scripted model | **yes in a Windows terminal**, against `/usage`. WSL and VS Code: unknown | yes, `limctl claude-limits` | n/a |
 | Conflicting Claude reports: repeats ignored, early resets followed, uncertain values marked, clearing | yes | yes, from orders seen with the real Claude Code | **no** | yes | n/a |
-| Observer-only mode: cannot start, resume, control or approve | yes | yes, every route and the supervisor itself | n/a | yes, `agctl observe` | n/a |
+| Observer-only mode: cannot start, resume, control or approve | yes | yes, every route and the supervisor itself | n/a | yes, `limctl observe` | n/a |
 | Limit alerts at a chosen level, and on reset | yes | yes | no | yes | n/a |
 | Release archive, install, upgrade, uninstall | yes | yes, in disposable homes, also from `0.4.1-alpha.1` | install, and undo on both real settings files | yes | n/a |
 | Quota history | yes | yes | yes, stored; under a day so far | yes | n/a |
@@ -67,18 +67,18 @@ Updated 2026-12-29. The columns are independent; a tick in one implies nothing a
 | Files that run by themselves are kept out: isolated commands and Claude's file tools | yes | yes, also with the real Claude | no | yes | yes, judged on the host |
 | The project's version wins if it changed while a command ran | yes | yes | no | yes | n/a |
 | An interrupted copy is reported file by file | yes | yes, killed at 49 points | no | yes | n/a |
-| Planted project settings do not run in agctl's sessions: Git, Claude, Codex | yes | yes, with both real programs | no | yes | yes, with controls |
+| Planted project settings do not run in limctl's sessions: Git, Claude, Codex | yes | yes, with both real programs | no | yes | yes, with controls |
 | Warning about files that run when you use them | yes | yes | no | yes | n/a |
 | Exact tool list for Claude, checked before first use | yes | yes, with a simulated extra tool | yes, the matching case | yes | n/a |
 | Memory and process limits for isolated commands | yes, through systemd | yes | applied, not reached | yes | yes |
-| Keeping experiments away from real logins (`agctl-testenv`) | yes | yes | yes, with the Claude login | separate program | n/a |
+| Keeping experiments away from real logins (`limctl-testenv`) | yes | yes | yes, with the Claude login | separate program | n/a |
 | Handoffs, remote control, running Antigravity or native Windows agents | **no** | no | no | no | no |
 
 `CapabilityManifest` in `internal/schema` describes what a *provider* supports, not what this supervisor can do.
 
 ## What each provider lets us see
 
-"Elsewhere" means a session agctl did not start.
+"Elsewhere" means a session limctl did not start.
 
 | | Claude Code | Codex | Antigravity |
 |:--|:--|:--|:--|
@@ -88,7 +88,7 @@ Updated 2026-12-29. The columns are independent; a tick in one implies nothing a
 | Busy, idle or waiting, elsewhere | opt-in, `claude agents --json` | unavailable | unavailable |
 | Tokens, elsewhere | unavailable | unavailable | unavailable |
 | Tokens, managed | yes | yes | not managed |
-| Account limits without a turn of agctl's | its status line, opt-in, in terminal sessions; no account, no time of measurement | `account/rateLimits/read`; not documented | `agy usage --json`; format not documented |
+| Account limits without a turn of limctl's | its status line, opt-in, in terminal sessions; no account, no time of measurement | `account/rateLimits/read`; not documented | `agy usage --json`; format not documented |
 | Limits belong to | the account | the account | the account, per model group |
 | Could be added by changing the user's settings | hooks, OpenTelemetry | hooks, `notify` | status line, hooks |
 

@@ -51,7 +51,7 @@ func TestKeepingChangesEqualsRunningDirectly(t *testing.T) {
 	}
 	step := func() string {
 		x, y := name(), name()
-		// Copying a folder into itself gives one of two results even without agctl: cp goes by inode numbers.
+		// Copying a folder into itself gives one of two results even without limctl: cp goes by inode numbers.
 		for strings.HasPrefix(y, strings.TrimSuffix(x, "'")) {
 			y = name()
 		}
@@ -182,7 +182,7 @@ cat .mcp.json; echo fine > ok.txt; cp /usr/bin/true tool; chmod 4755 tool`)
 	if fi, _ := os.Stat(f.repo + "/old/file"); fi != nil {
 		t.Error("an ordinary file next to a protected one was not deleted")
 	}
-	if left, _ := filepath.Glob(f.repo + "/.agctl-*"); len(left) != 0 {
+	if left, _ := filepath.Glob(f.repo + "/.limctl-*"); len(left) != 0 {
 		t.Errorf("placeholders left behind: %v", left)
 	}
 }

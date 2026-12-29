@@ -84,7 +84,7 @@ func TestFamiliesAndConcurrentAgents(t *testing.T) {
 }
 
 func TestWhatTheObserverStartedIsNotShown(t *testing.T) {
-	got := Agents(HostWSL, []Raw{proc(5, 1, "agctl", "", time.Hour), proc(6, 5, "node", "", time.Hour), proc(7, 6, "codex", "", time.Hour), proc(8, 1, "codex", "", time.Hour)}, now, 5)
+	got := Agents(HostWSL, []Raw{proc(5, 1, "limctl", "", time.Hour), proc(6, 5, "node", "", time.Hour), proc(7, 6, "codex", "", time.Hour), proc(8, 1, "codex", "", time.Hour)}, now, 5)
 	if len(got) != 1 || got[0].PID != 8 {
 		t.Fatalf("%+v", got)
 	}

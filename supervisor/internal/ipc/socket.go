@@ -34,7 +34,7 @@ const (
 // still being processed; resending is safe because ingestion is deduplicated.
 var ErrAckTimeout = errors.New("supervisor acknowledgement timed out")
 
-// HookEnvelope is the bounded JSON frame sent by `agctl hook` over the private Unix domain socket.
+// HookEnvelope is the bounded JSON frame sent by `limctl hook` over the private Unix domain socket.
 type HookEnvelope struct {
 	Token               string         `json:"token"`
 	SupervisorSessionID string         `json:"supervisor_session_id"`

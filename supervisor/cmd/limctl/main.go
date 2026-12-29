@@ -1,4 +1,4 @@
-// Command agctl runs the local agent supervisor and its helper commands.
+// Command limctl runs the local agent supervisor and its helper commands.
 package main
 
 import (
@@ -27,7 +27,7 @@ import (
 	"agent-supervisor/internal/supervisor"
 )
 
-const usage = `usage: agctl [command] [flags]
+const usage = `usage: limctl [command] [flags]
 
   observe        show account limits and running agents; it cannot start or control any
   claude-limits  let Claude Code's status line report your limits: status, on, off, clear
@@ -79,7 +79,7 @@ func main() {
 		os.Exit(2)
 	}
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "agctl:", err)
+		fmt.Fprintln(os.Stderr, "limctl:", err)
 		os.Exit(1)
 	}
 }
@@ -139,7 +139,7 @@ func serve(args []string, demo, observer bool) error {
 		cfg.Toolchains = append(cfg.Toolchains, p)
 		return nil
 	})
-	helper := fs.String("windows-helper", "", "agctl-winobserve.exe, which lists agents running on Windows (default: next to agctl)")
+	helper := fs.String("windows-helper", "", "limctl-winobserve.exe, which lists agents running on Windows (default: next to limctl)")
 	if saved.ApprovalMinutes == 0 {
 		saved.ApprovalMinutes = config.DefaultApprovalMinutes
 	}
@@ -154,16 +154,16 @@ func serve(args []string, demo, observer bool) error {
 	if cfg.StateDir, err = stateDir(*state, demo); err != nil {
 		return err
 	}
-	if cfg.AgctlBin, err = os.Executable(); err != nil {
+	if cfg.LimctlBin, err = os.Executable(); err != nil {
 		return err
 	}
 	if cfg.WindowsHelper = *helper; cfg.WindowsHelper == "" && !demo {
-		cfg.WindowsHelper = filepath.Join(filepath.Dir(cfg.AgctlBin), "agctl-winobserve.exe")
+		cfg.WindowsHelper = filepath.Join(filepath.Dir(cfg.LimctlBin), "limctl-winobserve.exe")
 	}
 	// Bind first: a refused address should not touch any state.
 	l, err := api.Listen(*addr)
 	if errors.Is(err, syscall.EADDRINUSE) {
-		return fmt.Errorf("%s is in use. If that is agctl, sign in with: agctl login", *addr)
+		return fmt.Errorf("%s is in use. If that is limctl, sign in with: limctl login", *addr)
 	}
 	if err != nil {
 		return err
@@ -191,7 +191,7 @@ func serve(args []string, demo, observer bool) error {
 	defer stop()
 	served := make(chan error, 1)
 	go func() { served <- srv.Serve(l) }()
-	loginCmd := "agctl login"
+	loginCmd := "limctl login"
 	if demo {
 		loginCmd += " --demo"
 		go seedDemo(sup, cfg)

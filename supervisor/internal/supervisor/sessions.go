@@ -373,7 +373,7 @@ func (s *Supervisor) spawn(rec store.SessionRecord, prompt string, scope *runSco
 		tools += ",Bash" // offered, never pre-approved: gate() asks the person
 	}
 	run, err := claude.Start(context.WithoutCancel(s.ctx), s.Store, claude.RunConfig{
-		ClaudeBin: p.bin, AgctlBin: s.cfg.AgctlBin, SocketPath: s.ipc.SocketPath(), SocketToken: s.ipc.Token(),
+		ClaudeBin: p.bin, LimctlBin: s.cfg.LimctlBin, SocketPath: s.ipc.SocketPath(), SocketToken: s.ipc.Token(),
 		RunDir:              filepath.Join(s.cfg.StateDir, "run", rec.SessionID),
 		SupervisorSessionID: rec.SessionID, AccountProfileID: rec.AccountProfileID,
 		RepoID: rec.RepoID, WorktreePath: rec.WorktreePath, Branch: rec.Branch, Prompt: prompt, Driver: driver,

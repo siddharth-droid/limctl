@@ -30,7 +30,7 @@ type Answer struct {
 var (
 	ErrSignedOut = errors.New("Codex is not signed in; run `codex login`")
 	// ErrSilent means that the program ended before it said anything, as one does that does not know Args.
-	ErrSilent = errors.New("Codex ended without answering. It may be damaged, or too old: agctl was tested with versions 0.177.3 and 0.179.0")
+	ErrSilent = errors.New("Codex ended without answering. It may be damaged, or too old: limctl was tested with versions 0.177.3 and 0.179.0")
 	errOld    = errors.New("this version of Codex cannot report its limits; update Codex")
 )
 
@@ -45,7 +45,7 @@ func AccountProblem(result map[string]any) error {
 		return ErrSignedOut
 	}
 	if plan, _ := acct["planType"].(string); acct["type"] == "chatgpt" && !personal[plan] {
-		return errors.New("Codex is signed in with a workplace account (Business, Enterprise or another organisation), or with a plan agctl does not know. This alpha does not support those")
+		return errors.New("Codex is signed in with a workplace account (Business, Enterprise or another organisation), or with a plan limctl does not know. This alpha does not support those")
 	}
 	return nil
 }
@@ -60,7 +60,7 @@ func Ask(in io.Reader, out io.Writer, profileID string) (Answer, error) {
 	call := func(id int, method string, params map[string]any) {
 		_ = send.Encode(map[string]any{"jsonrpc": "2.0", "id": id, "method": method, "params": params})
 	}
-	call(1, "initialize", map[string]any{"clientInfo": map[string]any{"name": "agctl", "version": "0.4.1"}})
+	call(1, "initialize", map[string]any{"clientInfo": map[string]any{"name": "limctl", "version": "0.4.1"}})
 	lines := bufio.NewScanner(in)
 	lines.Buffer(nil, 4<<20)
 	account, answered := map[string]any{}, false

@@ -11,7 +11,7 @@ export function enter(root, paint) {
   veil.inert = true;
   root.replaceChildren();
   paint();
-  if (!root.querySelector(".shell")) return; // agctl stopped in this moment: there is nothing to arrive at
+  if (!root.querySelector(".shell")) return; // limctl stopped in this moment: there is nothing to arrive at
   veil.append(gate);
   document.body.append(veil);
   veil.animate([{ opacity: 1, filter: "blur(0)", transform: "none" }, { opacity: 0, filter: "blur(16px)", transform: "scale(1.04)" }], { duration: away, easing: "ease-in-out", fill: "forwards" })

@@ -1,6 +1,6 @@
 //go:build linux
 
-// Package hostgit is the only way agctl runs git on this computer against a workspace.
+// Package hostgit is the only way limctl runs git on this computer against a workspace.
 //
 // A repository can name programs for git to run: hooks, fsmonitor, filters, diff drivers, pagers, transports.
 // An agent may have written that configuration, so git never gets to read it. Every call works on a private
@@ -142,7 +142,7 @@ func Run(ctx context.Context, root string, args ...string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	private, err := os.MkdirTemp("", "agctl-git-")
+	private, err := os.MkdirTemp("", "limctl-git-")
 	if err != nil {
 		return nil, err
 	}

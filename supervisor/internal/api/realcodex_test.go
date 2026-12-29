@@ -258,7 +258,7 @@ for line in sys.stdin:
 		refused = refused || ev.Type == "approval.decided" && strings.Contains(string(ev.Payload), "unsupported_request_type")
 	}
 	if !refused || len(m.outputs) != 3 {
-		t.Errorf("the request to leave the sandbox did not reach agctl; %v", m.outputs)
+		t.Errorf("the request to leave the sandbox did not reach limctl; %v", m.outputs)
 	}
 }
 
@@ -288,7 +288,7 @@ func TestRealCodexWritableThreadContinuesReadOnly(t *testing.T) {
 	}
 	e.post("/sessions/s_old/continue", map[string]any{"prompt": "go"}, 409, nil)
 	m.mu.Lock()
-	m.calls = append(m.calls, shellCall("echo x > second.txt; echo x > /tmp/agctl-second-$$; echo tried"))
+	m.calls = append(m.calls, shellCall("echo x > second.txt; echo x > /tmp/limctl-second-$$; echo tried"))
 	m.mu.Unlock()
 	e.post("/sessions/s_old/continue", map[string]any{"prompt": "go on", "access": "read_only"}, 200, nil)
 	d := e.waitState("s_old", "awaiting_input")

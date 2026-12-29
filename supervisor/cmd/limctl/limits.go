@@ -49,13 +49,13 @@ func ownLimits() (claudelimits.Install, string, error) {
 	return in, where, err
 }
 
-// helperPath returns the Windows helper if it is installed next to agctl.
+// helperPath returns the Windows helper if it is installed next to limctl.
 func helperPath() string {
 	self, err := os.Executable()
 	if err != nil {
 		return ""
 	}
-	p := filepath.Join(filepath.Dir(self), "agctl-winobserve.exe")
+	p := filepath.Join(filepath.Dir(self), "limctl-winobserve.exe")
 	if _, err := os.Stat(p); err != nil || !supervisor.OnWSL() {
 		return ""
 	}
@@ -65,7 +65,7 @@ func helperPath() string {
 func windowsLimits(args []string) error {
 	helper := helperPath()
 	if helper == "" {
-		return errors.New("this needs WSL and agctl-winobserve.exe next to agctl")
+		return errors.New("this needs WSL and limctl-winobserve.exe next to limctl")
 	}
 	cmd := exec.Command(helper, append([]string{"claude-limits"}, args...)...)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr

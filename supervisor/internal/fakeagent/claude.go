@@ -152,9 +152,9 @@ func Claude(args []string, out io.Writer) int {
 			id = fmt.Sprintf("toolu-%d-%d", now, tools)
 		}
 		stream(tools, "Running a command to check.")
-		message(tools, map[string]any{"type": "tool_use", "id": id, "name": "mcp__agctl__run", "input": input})
+		message(tools, map[string]any{"type": "tool_use", "id": id, "name": "mcp__limctl__run", "input": input})
 		cwd, _ := os.Getwd()
-		p := map[string]any{"tool_name": "mcp__agctl__run", "tool_use_id": id, "tool_input": input, "cwd": cwd}
+		p := map[string]any{"tool_name": "mcp__limctl__run", "tool_use_id": id, "tool_input": input, "cwd": cwd}
 		text, failed, began := "blocked by hook", true, time.Now()
 		if skipHook {
 			text, failed = callTool(mcp, id, call)
@@ -175,7 +175,7 @@ func Claude(args []string, out io.Writer) int {
 	init := map[string]any{"type": "system", "subtype": "init", "model": "simulated-claude", "permissionMode": "default", "claude_code_version": "2.1.331", "sandbox_enabled": false}
 	reported, servers := strings.Split(offered, ","), []any{}
 	if mcp != "" {
-		reported, servers = append(reported, "mcp__agctl__run"), append(servers, map[string]any{"name": "agctl", "status": "connected"})
+		reported, servers = append(reported, "mcp__limctl__run"), append(servers, map[string]any{"name": "limctl", "status": "connected"})
 	}
 	switch {
 	case strings.Contains(prompt, "extra tool"):
@@ -275,7 +275,7 @@ func callTool(config, id string, input map[string]any) (text string, failed bool
 	}
 	b, _ := os.ReadFile(config)
 	_ = json.Unmarshal(b, &conf)
-	srv := conf.MCPServers["agctl"]
+	srv := conf.MCPServers["limctl"]
 	c := exec.Command(srv.Command, srv.Args...)
 	c.Stderr = os.Stderr
 	stdin, err1 := c.StdinPipe()

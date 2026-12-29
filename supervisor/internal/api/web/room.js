@@ -1,4 +1,4 @@
-// What stands beside the sign-in form: agctl's own cards in a dark room, one of them in focus at a time.
+// What stands beside the sign-in form: limctl's own cards in a dark room, one of them in focus at a time.
 // Everything on them is made up, because nothing is known before signing in.
 import { h } from "./dom.js";
 import { icon } from "./ui.js";
@@ -16,7 +16,7 @@ export const room = () => h("div.room", { "data-key": "room", "data-keep": "room
   card(1, ">_", "Claude Code", "Ubuntu, terminal", "read just now", h("div.meters", meter("5-hour limit", 64), meter("Weekly limit", 86)), h("p.job", spinner(), "Refactor the session store", h("time", { "data-from": 2569 })), h("p.job", icon("check"), "Run every test", h("time", "6m 32s"))),
   h("div.card.card-2", h("span", "Weekly limit resets in"), h("strong", { "data-left": 8073 }), h("canvas.wave", { width: 640, height: 128 })),
   card(3, "!", "Needs your approval", "Claude Code", false, h("code.request", h("i", "$ "), "npm run db:migrate"), h("p.choices", h("span", "Decline"), h("span", "Allow once"))),
-  pill(0, "agctl observe"), pill(1, "agctl login")));
+  pill(0, "limctl observe"), pill(1, "limctl login")));
 
 /** Dotted lines on the floor, as places along each line with the row they are in. */
 export function trails(paths) {

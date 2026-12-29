@@ -19,7 +19,7 @@ const (
 // testRecordDelay stands in for a disk that does not answer.
 var testRecordDelay time.Duration
 
-// Tap is what the status line command runs: `agctl statusline [-pass] FILE`. With -pass it first hands its
+// Tap is what the status line command runs: `limctl statusline [-pass] FILE`. With -pass it first hands its
 // input on, byte for byte, to the user's own status line. Whatever goes wrong, it says nothing and succeeds,
 // because its output and its result would show up in Claude Code.
 func Tap(args []string, in io.Reader, out io.WriteCloser) {

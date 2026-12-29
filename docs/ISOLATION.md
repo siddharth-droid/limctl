@@ -1,13 +1,13 @@
 # Runtime Architecture: Isolated Commands
 
-How agctl runs a command that you approve for Claude Code. Added in v0.4 and tested against attacks, also with a real model.
+How limctl runs a command that you approve for Claude Code. Added in v0.4 and tested against attacks, also with a real model.
 
 **This isolates single commands, not the agent.** Claude Code itself still runs as your user, with its own network connection and its own file tools.
 
 ## How a command runs
 
 ```
-Claude Code                      agctl supervisor                         sandbox
+Claude Code                      limctl supervisor                        sandbox
 no shell tool     --- text --->  1. matches the call its hook announced
 one tool: run                    2. shows you the command and its limits
                                  3. waits for you; no answer means no
@@ -20,11 +20,11 @@ one tool: run                    2. shows you the command and its limits
 1. Claude has no `Bash` tool in these sessions. It has one tool, `run`, which passes the command to the supervisor as text.
 2. The supervisor asks you, then runs the command itself. No shell outside the sandbox ever reads the text.
 3. Approval and execution are one step on one request in memory. There is no ticket or token that could be reused.
-4. The command writes to a private layer, not to your project. When it has finished, agctl copies its changes over and leaves out files that would run by themselves. If the command is stopped or runs out of time, nothing is copied.
+4. The command writes to a private layer, not to your project. When it has finished, limctl copies its changes over and leaves out files that would run by themselves. If the command is stopped or runs out of time, nothing is copied.
 
 ### What is checked again after you approve
 
-Right before the command starts, agctl works these out again and compares them with what you saw: the real path of the workspace, that it is still a repository on a suitable disk, the real path of every toolchain, the sandbox type, the network, `.git`, time, memory and process limits. The session must still be running, in the same mode, with its tools checked. The command text is the one held in memory since you saw it.
+Right before the command starts, limctl works these out again and compares them with what you saw: the real path of the workspace, that it is still a repository on a suitable disk, the real path of every toolchain, the sandbox type, the network, `.git`, time, memory and process limits. The session must still be running, in the same mode, with its tools checked. The command text is the one held in memory since you saw it.
 
 **Not checked:** the contents of the workspace, of the toolchains, or of the sandbox program. If you approve `npm test` and another program changes `package.json` in the meantime, the changed file is used, inside the sandbox.
 
@@ -118,20 +118,20 @@ This covers commands in this sandbox, Claude's file tools, and file changes that
 
 ## How changes are copied
 
-1. Before the command starts, agctl notes the state of every file in the project. This takes about 0.4 seconds for 50,000 files.
-2. After it ends, agctl compares each file that the command changed. **If the project changed there in the meantime, the project's version stays.** You and Claude are told which changes were not applied.
-3. Each file is written completely under a temporary name and then swapped in one step. agctl looks at what was there, and swaps back if it is not what it expected.
-4. Before each write, agctl checks that the folder is still in its place in the project. Links are never followed.
-5. Each step is noted first. If agctl is killed, the next start removes temporary files, puts back an edit caught in a swap, and tells you which changes were applied, not applied, or uncertain. It does not continue the copy or run the command again.
+1. Before the command starts, limctl notes the state of every file in the project. This takes about 0.4 seconds for 50,000 files.
+2. After it ends, limctl compares each file that the command changed. **If the project changed there in the meantime, the project's version stays.** You and Claude are told which changes were not applied.
+3. Each file is written completely under a temporary name and then swapped in one step. limctl looks at what was there, and swaps back if it is not what it expected.
+4. Before each write, limctl checks that the folder is still in its place in the project. Links are never followed.
+5. Each step is noted first. If limctl is killed, the next start removes temporary files, puts back an edit caught in a swap, and tells you which changes were applied, not applied, or uncertain. It does not continue the copy or run the command again.
 
 **Limits:** If you edit files while a command runs, the command may see the old content, the new one or a mix. The kernel does not define this. A write into an already open file at the very instant of the swap can be lost, and a power failure can lose the last notes.
 
-## Programs agctl starts for a workspace
+## Programs limctl starts for a workspace
 
 | Program | When | Why planted files cannot act |
 |:--|:--|:--|
 | `git config --file` | before every other Git call | reads five plain settings by name; runs outside the workspace |
-| `git rev-parse`, `rev-list` | session start | private Git directory with agctl's own settings |
+| `git rev-parse`, `rev-list` | session start | private Git directory with limctl's own settings |
 | `git diff`, `ls-files`, `merge-base`, `rev-parse` | session start, file list, diffs, loop detection | the same; hooks, filters, diff programs and transports are not configured there |
 | Claude Code, in the workspace | each run | `--restricted`, exact tool list, no `fsmonitor` |
 | Codex, in the workspace | each session | the project is marked untrusted for the session; your own servers, hooks and plugins are off |
@@ -144,15 +144,15 @@ All were run against planted configuration. Claude Code and Codex also run with 
 - **Projects on Windows drives (`/mnt/c`, `/mnt/d`).** Windows also accepts `.GIT` and `GIT~1` as names for `.git`. In a test, both reached a protected `.git/hooks`. Use a copy of the project inside WSL.
 - Folders that ignore upper and lower case, a `.git` that is a link, folders that contain your home or the supervisor's files, and system folders.
 - Toolchains that contain logins, your home, or lie on a Windows drive.
-- **Codex with saved command rules.** An "always allow" rule lets a command leave Codex's sandbox without asking, and agctl cannot switch it off.
+- **Codex with saved command rules.** An "always allow" rule lets a command leave Codex's sandbox without asking, and limctl cannot switch it off.
 - **A sandbox that cannot start.** The command does not run. There is no other way for it to run.
 
 ## What it does not protect
 
 - **Secrets inside the workspace**, such as a `.env` file, and all committed history. A command can read them.
 - **What a command prints goes to Claude**, so this is a way out for anything it can read.
-- **Files that you run later.** A changed build script or `package.json` runs with your permissions when you use it. agctl warns about the common ones only.
-- **Claude's own file tools.** They run outside the sandbox. Claude Code keeps them inside the workspace, and agctl refuses files that run by themselves.
+- **Files that you run later.** A changed build script or `package.json` runs with your permissions when you use it. limctl warns about the common ones only.
+- **Claude's own file tools.** They run outside the sandbox. Claude Code keeps them inside the workspace, and limctl refuses files that run by themselves.
 - **Codex.** Its commands run in its own sandbox, not in this one, and can read all your files.
 - **Generated files that Git ignores.** A command can change files such as `__pycache__`, which no diff shows and which can run later. Known, and not handled.
 - Processor and disk use, and flaws in the Linux kernel.
@@ -197,4 +197,4 @@ A session is refused if its mode cannot be kept. It never starts in a different 
 
 ## Code
 
-`internal/runtime/command.go` builds the sandbox, `internal/supervisor/execute.go` approves and runs, and `internal/mcpcmd` is the tool Claude sees. `internal/guard` lists the files that are never kept, `internal/runtime/layer.go` copies changes and `journal.go` notes and recovers them, and `internal/hostgit` is the only way agctl runs Git.
+`internal/runtime/command.go` builds the sandbox, `internal/supervisor/execute.go` approves and runs, and `internal/mcpcmd` is the tool Claude sees. `internal/guard` lists the files that are never kept, `internal/runtime/layer.go` copies changes and `journal.go` notes and recovers them, and `internal/hostgit` is the only way limctl runs Git.

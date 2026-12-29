@@ -41,7 +41,7 @@ func SavedRules(codexHome string) error {
 			}
 			for _, line := range strings.Split(string(b), "\n") {
 				if line = strings.TrimSpace(line); line != "" && !strings.HasPrefix(line, "#") {
-					return fmt.Errorf("Codex has saved command rules in %s. They can let commands run outside its sandbox without asking you, and agctl cannot switch them off. Move that file away to use Codex here", filepath.Join(dir, e.Name()))
+					return fmt.Errorf("Codex has saved command rules in %s. They can let commands run outside its sandbox without asking you, and limctl cannot switch them off. Move that file away to use Codex here", filepath.Join(dir, e.Name()))
 				}
 			}
 		}

@@ -70,7 +70,7 @@ func approvalResponse(id any, method string, allow bool) map[string]any {
 	return msg
 }
 
-// protect applies agctl's own rules to a proposed file change. Codex asks for one approval for a whole set of
+// protect applies limctl's own rules to a proposed file change. Codex asks for one approval for a whole set of
 // changes, so one file that may not change is enough to refuse the set, and so is anything about it that
 // cannot be determined. A person is not asked: a protected file is easy to miss among others.
 func protect(r *approval.Request, root string) {

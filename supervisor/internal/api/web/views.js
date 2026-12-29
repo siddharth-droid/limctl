@@ -20,9 +20,9 @@ const lost = (state) => (!state.connected || state.stuck) && h("p.lost", { role:
 
 /** An observer has one page: no sessions, no approvals, and nothing that could start an agent. */
 const observerShell = (state, body) => h("div.shell.solo",
-  h("header.top", h("a.mark", { href: "#/overview" }, "agctl"), h("span.mode", { "data-tip": "Cannot start, control or approve anything", tabindex: 0 }, icon("eye"), "Observer only"), h("span.grow"), themeButton(state.theme),
+  h("header.top", h("a.mark", { href: "#/overview" }, "limctl"), h("span.mode", { "data-tip": "Cannot start, control or approve anything", tabindex: 0 }, icon("eye"), "Observer only"), h("span.grow"), themeButton(state.theme),
     iconButton("out", "Sign out", { "data-do": "sign-out" })),
-  h("main", { "data-key": "observer", tabindex: -1 }, lost(state), h("div.page", body, h("p.version", `agctl ${state.overview.version}`))));
+  h("main", { "data-key": "observer", tabindex: -1 }, lost(state), h("div.page", body, h("p.version", `limctl ${state.overview.version}`))));
 
 /** These pages show every limit in full, so the small numbers in the top bar would only repeat them. */
 const showsLimits = (page) => page === "overview" || page === "observer";
@@ -33,7 +33,7 @@ export function shell(state, body) {
   if (state.overview.observer_only) return observerShell(state, body);
   const o = state.overview, page = state.route.page, waiting = o.approvals.length + o.attention.length;
   return h("div.shell", { "data-side": state.side ? "open" : null },
-    h("header.top", iconButton("menu", "Sessions", { "data-do": "toggle-side", "data-key": "menu", "aria-expanded": String(!!state.side) }), h("a.mark", { href: "#/overview" }, "agctl"),
+    h("header.top", iconButton("menu", "Sessions", { "data-do": "toggle-side", "data-key": "menu", "aria-expanded": String(!!state.side) }), h("a.mark", { href: "#/overview" }, "limctl"),
       h("nav.tabs", { "aria-label": "Pages" }, pages.map(([id, label, picture]) => h("a", { href: `#/${id}`, "aria-current": page === id ? "page" : null, "data-key": id }, icon(picture), h("span", label), id === "attention" && waiting > 0 && h(`span.count${o.approvals.length ? ".ask" : ""}`, waiting)))),
       h("span.grow"), o.demo && h("span.mode", { "data-tip": "No real agent or account is used", tabindex: 0 }, "Demo"), !showsLimits(page) && gauges(o), themeButton(state.theme), iconButton("help", "Keyboard shortcuts", { "data-do": "help" })),
     h("aside.side", { "aria-label": "Sessions" }, h("button.primary", { type: "button", "data-do": "new-session" }, icon("plus"), "New session", h("kbd", "Alt N")), sidebar(o, state.route.id)),
@@ -354,14 +354,14 @@ export function runtime({ overview: o }) {
   ];
 }
 
-const gate = (...side) => h("main.gate", room(), h("div.gate-side", h("p.mark", "agctl"), h("div.gate-form", side)));
+const gate = (...side) => h("main.gate", room(), h("div.gate-side", h("p.mark", "limctl"), h("div.gate-form", side)));
 
 export const signIn = (error) => gate(h("h1", "Know your limits."), h("p.lead", "How much each coding agent has left, when it resets, and what needs you."),
-  h("form", { "data-form": "login", novalidate: true }, h("div.step-command", h("code", h("i", "$ "), "agctl login"), h("button", { type: "button", "data-do": "copy-text", "data-arg": "agctl login" }, "Copy")),
+  h("form", { "data-form": "login", novalidate: true }, h("div.step-command", h("code", h("i", "$ "), "limctl login"), h("button", { type: "button", "data-do": "copy-text", "data-arg": "limctl login" }, "Copy")),
     h("label.sr", { for: "code" }, "Code"), h("div.cells", h("input", { id: "code", name: "code", required: true, maxlength: 20, autocomplete: "one-time-code", spellcheck: "false", autocapitalize: "characters", "aria-describedby": error ? "code-error" : null, "aria-invalid": error ? "true" : null })),
     h("button.primary", "Sign in", icon("arrow")), error && h("p.error", { role: "alert", id: "code-error" }, error)),
   h("p.hint-line", "Run the command in your terminal and enter the code it gives you. For a demo, add ", h("code", "--demo"), "."));
 
-export const offline = () => gate(h("div", { "data-key": "offline" }, h("h1", "agctl is not running."), h("p.lead", "Start it again in the terminal, the same way as before. This page reconnects by itself."), status(["Trying to reconnect", "work"])));
+export const offline = () => gate(h("div", { "data-key": "offline" }, h("h1", "limctl is not running."), h("p.lead", "Start it again in the terminal, the same way as before. This page reconnects by itself."), status(["Trying to reconnect", "work"])));
 
-export const loading = () => h("div.shell.solo", h("header.top", h("span.mark", "agctl")), h("main", { "aria-busy": "true" }, h("div.page", limitsLoading())));
+export const loading = () => h("div.shell.solo", h("header.top", h("span.mark", "limctl")), h("main", { "aria-busy": "true" }, h("div.page", limitsLoading())));

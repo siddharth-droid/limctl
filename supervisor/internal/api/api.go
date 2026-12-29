@@ -78,7 +78,7 @@ func (s *Server) handler() http.Handler {
 		}
 		mux.HandleFunc(pattern, func(w http.ResponseWriter, r *http.Request) {
 			if !s.auth.valid(bearer(r)) {
-				writeError(w, http.StatusUnauthorized, "unauthorized", "sign in with a code from agctl login")
+				writeError(w, http.StatusUnauthorized, "unauthorized", "sign in with a code from limctl login")
 				return
 			}
 			out, err := h(w, r)
@@ -238,7 +238,7 @@ func (s *Server) fail(w http.ResponseWriter, err error) {
 	}
 }
 
-var errForbidden = errors.New("only the agctl command can do this")
+var errForbidden = errors.New("only the limctl command can do this")
 
 func readBody(r *http.Request, v any) error {
 	d := json.NewDecoder(r.Body)

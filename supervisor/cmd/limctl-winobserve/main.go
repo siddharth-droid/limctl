@@ -1,6 +1,6 @@
 //go:build windows
 
-// Command agctl-winobserve tells the supervisor in WSL which coding agents run on Windows. It is started
+// Command limctl-winobserve tells the supervisor in WSL which coding agents run on Windows. It is started
 // by the supervisor, talks only over stdin and stdout, and ends when stdin closes. It opens no network
 // port and needs no administrator rights. It changes nothing, except one setting of Claude Code when the user
 // asks for that and confirms it.
@@ -57,7 +57,7 @@ func main() {
 	case "version":
 		fmt.Println(build.String())
 	default:
-		err = errors.New("usage: agctl-winobserve [watch | once | antigravity-quota | codex-quota | claude-limits | version]")
+		err = errors.New("usage: limctl-winobserve [watch | once | antigravity-quota | codex-quota | claude-limits | version]")
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)

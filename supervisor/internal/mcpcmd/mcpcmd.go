@@ -1,4 +1,4 @@
-// Package mcpcmd implements `agctl mcp`, the one tool through which a Claude Code session can ask for a
+// Package mcpcmd implements `limctl mcp`, the one tool through which a Claude Code session can ask for a
 // command to be run. It runs nothing itself: it passes the text to the supervisor, which has a person
 // approve it and then runs it in the sandbox. Claude Code has no shell of its own in these sessions, so
 // there is no other way for a command to run.
@@ -50,7 +50,7 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 	var cfg claude.HookConfig
 	if b, err := os.ReadFile(*config); err != nil || json.Unmarshal(b, &cfg) != nil {
-		fmt.Fprintln(stderr, "agctl mcp: started without the supervisor's configuration")
+		fmt.Fprintln(stderr, "limctl mcp: started without the supervisor's configuration")
 		return 2
 	}
 
@@ -87,7 +87,7 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 				ProtocolVersion string `json:"protocolVersion"`
 			}
 			_ = json.Unmarshal(m.Params, &p)
-			reply(m.ID, map[string]any{"protocolVersion": p.ProtocolVersion, "capabilities": map[string]any{"tools": map[string]any{}}, "serverInfo": map[string]any{"name": "agctl", "version": "0.4.0"}}, nil)
+			reply(m.ID, map[string]any{"protocolVersion": p.ProtocolVersion, "capabilities": map[string]any{"tools": map[string]any{}}, "serverInfo": map[string]any{"name": "limctl", "version": "0.4.0"}}, nil)
 		case "ping":
 			reply(m.ID, map[string]any{}, nil)
 		case "tools/list":

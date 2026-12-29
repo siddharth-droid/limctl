@@ -147,7 +147,7 @@ func (j *journal) write(e entry) error {
 	return nil
 }
 
-func tempPrefix(dir string) string { return ".agctl-" + filepath.Base(dir) + "-" }
+func tempPrefix(dir string) string { return ".limctl-" + filepath.Base(dir) + "-" }
 
 // Interrupted describes a copy that did not finish because its process died. The command itself had ended, and
 // is never run again.

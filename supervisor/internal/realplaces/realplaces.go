@@ -1,4 +1,4 @@
-// Package realplaces recognises the folders that belong to the person at this computer: where agctl is installed, and
+// Package realplaces recognises the folders that belong to the person at this computer: where limctl is installed, and
 // where Claude Code, Codex and Antigravity keep their settings and logins. Tests use it to refuse to run against them.
 //
 // It asks the operating system where they are, and not the environment. The environment is what a test may have
@@ -20,8 +20,8 @@ import (
 // lie in private.
 type places struct{ bases, private []string }
 
-// windowsPrivate finds the same folders of Windows users from inside WSL.
-var windowsPrivate = regexp.MustCompile(`(?i)^/mnt/[a-z]/users/[^/]+(/(\.claude|\.codex|\.gemini|appdata/local/agctl|appdata/local/programs)(/.*)?|/appdata/(local|roaming))?/?$`)
+// windowsPrivate finds the same folders of Windows users from inside WSL. limctl was called agctl before 0.5.
+var windowsPrivate = regexp.MustCompile(`(?i)^/mnt/[a-z]/users/[^/]+(/(\.claude|\.codex|\.gemini|appdata/local/(agctl|limctl)|appdata/local/programs)(/.*)?|/appdata/(local|roaming))?/?$`)
 
 // resolve follows links as far as the path exists.
 func resolve(p string) string {
@@ -78,7 +78,7 @@ func (r places) check(targets map[string]string) error {
 	return nil
 }
 
-// Isolated checks every folder that agctl and the programs it asks would use with the present environment.
+// Isolated checks every folder that limctl and the programs it asks would use with the present environment.
 func Isolated() error { return Check(fromEnvironment()) }
 
 func or(name, otherwise string) string {

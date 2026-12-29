@@ -123,7 +123,7 @@ func TestObserverNeedsNothingElse(t *testing.T) {
 
 func TestObserverShowsLimitsFromTheStatusLine(t *testing.T) {
 	e := observing(t, nil)
-	in, err := supervisor.LimitsInstall(e.root+"/state", e.root+"/bin/agctl")
+	in, err := supervisor.LimitsInstall(e.root+"/state", e.root+"/bin/limctl")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -259,7 +259,7 @@ while :; do echo "{\"protocol\":2,\"agents\":[],\"limits_on\":true,\"limits\":$(
 `, root, win, win)), 0o700)
 	put(win, 70, 3000, 0)
 	e := open(t, cfg, root)
-	in, _ := supervisor.LimitsInstall(root+"/state", root+"/bin/agctl")
+	in, _ := supervisor.LimitsInstall(root+"/state", root+"/bin/limctl")
 	put(in.Limits, 20, 9000, 0)
 	e.sup.Rescan()
 	read := func() string {
@@ -362,7 +362,7 @@ func TestClaudesOwnEditsWarn(t *testing.T) {
 }
 
 // TestRealClaudeReportsLimits runs the real Claude Code in a terminal of its own, with a scripted model and
-// limits, through the setting that `agctl claude-limits on` writes.
+// limits, through the setting that `limctl claude-limits on` writes.
 func TestRealClaudeReportsLimits(t *testing.T) {
 	bin := os.Getenv("AGSUP_CLAUDE")
 	tmux, err := exec.LookPath("tmux")
@@ -378,8 +378,8 @@ func TestRealClaudeReportsLimits(t *testing.T) {
 			_ = os.MkdirAll(project, 0o700)
 			_ = exec.Command("git", "init", "-q", project).Run()
 			self, _ := os.Executable()
-			_ = os.WriteFile(root+"/agctl", []byte("#!/bin/sh\nTEST_ROLE=statusline exec '"+self+"' \"$@\"\n"), 0o700)
-			in := claudelimits.Install{Settings: home + "/.claude/settings.json", Program: root + "/agctl", Limits: root + "/limits.json", Record: root + "/record.json", Shell: true}
+			_ = os.WriteFile(root+"/limctl", []byte("#!/bin/sh\nTEST_ROLE=statusline exec '"+self+"' \"$@\"\n"), 0o700)
+			in := claudelimits.Install{Settings: home + "/.claude/settings.json", Program: root + "/limctl", Limits: root + "/limits.json", Record: root + "/record.json", Shell: true}
 			if own != "" {
 				b, _ := json.Marshal(map[string]any{"statusLine": map[string]any{"type": "command", "command": strings.Replace(own, "OUT", root+"/own.json", 1)}})
 				_ = os.WriteFile(in.Settings, b, 0o600)

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>agctl: see what is left of your Claude Code and Codex limits</title>
+<title>limctl: limit control for Claude Code and Codex</title>
 <meta name="description" content="One local page for the limits of Claude Code, Codex and Antigravity: how much is left, when it resets, and which agents are running. Free, open source, no telemetry.">
 <meta name="theme-color" content="#0b0b0b">
-<meta property="og:title" content="agctl. Know your limits.">
+<meta property="og:title" content="limctl. Know your limits.">
 <meta property="og:description" content="How much each coding agent has left, when it resets, and what needs you. On one page, only on your computer.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://siddharth-droid.github.io/agctl/images/share.png">
+<meta property="og:image" content="https://siddharth-droid.github.io/limctl/images/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,27 +18,27 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="bar" aria-label="Main"><a class="mark" href="#top">agctl</a><span class="links"><a href="#try">Try it</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a></span><a class="small-button" href="https://github.com/siddharth-droid/agctl">GitHub</a></nav>
+<nav class="bar" aria-label="Main"><a class="mark open" href="#top" aria-label="limctl"><b>lim<i>it </i>c<i>on</i>t<i>ro</i>l</b></a><span class="links"><a href="#try">Try it</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a></span><a class="small-button" href="https://github.com/siddharth-droid/limctl">GitHub</a></nav>
 <main id="main">
 
 <header class="hero" id="top">
   <div class="hero-text">
     <h1>Know your limits.</h1>
     <div><p class="lead">How much each coding agent has left, when it resets, and which one is waiting for you.</p>
-    <div class="code one"><button type="button">Copy</button><pre tabindex="0"><code>curl -fsSL https://siddharth-droid.github.io/agctl/install.sh | sh</code></pre></div>
+    <div class="code one"><button type="button">Copy</button><pre tabindex="0"><code>curl -fsSL https://siddharth-droid.github.io/limctl/install.sh | sh</code></pre></div>
     <p class="fine">Free and open source, for Linux and WSL2. Early alpha. <a href="#try">Try it here first</a></p></div>
   </div>
   <div class="time" aria-hidden="true"><p class="said"></p><div class="hours"></div><canvas></canvas><div class="lanes"></div><i class="now"><span>Now</span></i></div>
 </header>
 
 <section class="try" id="try">
-  <div class="head"><h2>This is agctl. <span>Go ahead, click&nbsp;around.</span></h2></div>
+  <div class="head"><h2>This is limctl. <span>Go ahead, click&nbsp;around.</span></h2></div>
   <div class="tabs" role="tablist" aria-label="What to look at">
     <button role="tab" type="button" id="t1" aria-controls="app" aria-selected="true" data-scene="observer"><b>Windows and WSL. One page.</b><span>Every agent and every limit, and the one that waits for you on top.</span></button>
     <button role="tab" type="button" id="t2" aria-controls="app" aria-selected="false" tabindex="-1" data-scene="observer-hard"><b>Not sure? It says so.</b><span>Old, unclear and missing numbers are marked, and never counted as room.</span></button>
     <button role="tab" type="button" id="t3" aria-controls="app" aria-selected="false" tabindex="-1" data-scene="managed"><b>Nothing runs without your yes.</b><span>Start agents from here. See every command Claude Code wants to run, and what it can reach.</span></button>
   </div>
-  <div class="frame" role="tabpanel" id="app" aria-labelledby="t1"><iframe title="agctl with made up data" loading="lazy" src="demo/index.html?scene=observer"></iframe></div>
+  <div class="frame" role="tabpanel" id="app" aria-labelledby="t1"><iframe title="limctl with made up data" loading="lazy" src="demo/index.html?scene=observer"></iframe></div>
   <p class="fine">The real program with made up data. It runs in this tab only.</p>
 </section>
 
@@ -56,32 +56,33 @@
   <div class="head"><h2>One command. <span>Or let your agent do&nbsp;it.</span></h2></div>
   <div class="ways">
     <div><h3>Do it yourself</h3>
-      <p>Install it. No root needed.</p><div class="code"><button type="button">Copy</button><pre tabindex="0"><code>curl -fsSL https://siddharth-droid.github.io/agctl/install.sh | sh</code></pre></div>
-      <p>Turn on Claude Code's limits. It shows the one setting it changes, and asks first. For Claude Code on Windows, add <code>--windows</code>.</p><div class="code"><button type="button">Copy</button><pre tabindex="0"><code>agctl claude-limits on</code></pre></div>
-      <p>Open the page.</p><div class="code"><button type="button">Copy</button><pre tabindex="0"><code>agctl observe</code></pre></div></div>
+      <p>Install it. No root needed.</p><div class="code"><button type="button">Copy</button><pre tabindex="0"><code>curl -fsSL https://siddharth-droid.github.io/limctl/install.sh | sh</code></pre></div>
+      <p>Turn on Claude Code's limits. It shows the one setting it changes, and asks first. For Claude Code on Windows, add <code>--windows</code>.</p><div class="code"><button type="button">Copy</button><pre tabindex="0"><code>limctl claude-limits on</code></pre></div>
+      <p>Open the page.</p><div class="code"><button type="button">Copy</button><pre tabindex="0"><code>limctl observe</code></pre></div></div>
     <div><h3>Let your agent do it</h3>
-      <p>Paste this into Claude Code or Codex, in Linux or&nbsp;WSL.</p><div class="code prompt"><button type="button">Copy</button><pre tabindex="0"><code>Install agctl for me. It shows how much of my coding agent limits is left.
+      <p>Paste this into Claude Code or Codex, in Linux or&nbsp;WSL.</p><div class="code prompt"><button type="button">Copy</button><pre tabindex="0"><code>Install limctl for me. It shows how much of my coding agent limits is left.
 
-1. Download https://siddharth-droid.github.io/agctl/install.sh, read it, and tell me in two sentences what it does.
+1. Download https://siddharth-droid.github.io/limctl/install.sh, read it, and tell me in two sentences what it does.
 2. If it looks safe, run it.
-3. Ask me before you turn on "agctl claude-limits on". It changes the status line in Claude Code's settings.
-4. Do not start agctl yourself. Tell me to run "agctl observe" in a terminal of my own.</code></pre></div></div>
+3. Ask me before you turn on "limctl claude-limits on". It changes the status line in Claude Code's settings.
+4. Do not start limctl yourself. Tell me to run "limctl observe" in a terminal of my own.</code></pre></div></div>
   </div>
 </section>
 
 <section class="questions" id="questions">
   <div class="head"><h2>Questions</h2></div>
   <div>
-    <details><summary>Does it work on a Mac?</summary><p>Not yet. agctl runs on Linux and on Windows with WSL2, on 64 bit Intel and AMD computers.</p></details>
+    <details><summary>Does it work on a Mac?</summary><p>Not yet. limctl runs on Linux and on Windows with WSL2, on 64 bit Intel and AMD computers.</p></details>
     <details><summary>Does asking for the numbers use up my limit?</summary><p>No. No model runs. Claude Code hands its numbers to its status line by itself, and Codex and Antigravity are asked for their own reports when you press "Read now".</p></details>
-    <details><summary>Can agctl start or stop my agents?</summary><p>Not with <code>agctl observe</code>, which can only look. A separate mode, <code>agctl serve</code>, starts Claude Code and Codex and asks you before Claude Code runs a command.</p></details>
+    <details><summary>Can it raise my limits?</summary><p>No. The name is short for limit control, but only your provider sets your limits. limctl shows what is left, so you can pick the agent that still has room.</p></details>
+    <details><summary>Can limctl start or stop my agents?</summary><p>Not with <code>limctl observe</code>, which can only look. A separate mode, <code>limctl serve</code>, starts Claude Code and Codex and asks you before Claude Code runs a command.</p></details>
     <details><summary>Which plans does it know?</summary><p>Claude Code with a Pro or Max plan, and personal Codex accounts. Codex Business and Enterprise accounts are not supported yet.</p></details>
-    <details><summary>How do I get rid of it?</summary><p><code>agctl uninstall</code> puts Claude Code's setting back as it was, removes the programs and says which data stays. Add <code>--data</code> to delete that as well.</p></details>
+    <details><summary>How do I get rid of it?</summary><p><code>limctl uninstall</code> puts Claude Code's setting back as it was, removes the programs and says which data stays. Add <code>--data</code> to delete that as well.</p></details>
   </div>
 </section>
 
-<section class="last"><h2>Know your limits.</h2><a class="button" href="#install">Get agctl <svg class="icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M1.5 8h13M10 3.5L14.5 8 10 12.5"/></svg></a></section>
+<section class="last"><h2>Limits, under&nbsp;control.</h2><a class="button" href="#install">Get limctl <svg class="icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M1.5 8h13M10 3.5L14.5 8 10 12.5"/></svg></a></section>
 </main>
-<footer><span class="mark">agctl</span><nav aria-label="More"><a href="https://github.com/siddharth-droid/agctl">Source</a><a href="https://github.com/siddharth-droid/agctl/issues">Report a problem</a><a href="https://github.com/siddharth-droid/agctl/blob/main/SECURITY.md">Security</a><a href="https://github.com/siddharth-droid/agctl/blob/main/LICENSE">MIT licence</a><a href="#privacy">Privacy</a></nav><p>This page sets no cookies and counts no visits. Claude, Codex and Antigravity belong to their owners, who have nothing to do with agctl.</p></footer>
+<footer><span class="mark" role="img" aria-label="limctl, limit control"><b>lim<i>it </i>c<i>on</i>t<i>ro</i>l</b></span><nav aria-label="More"><a href="https://github.com/siddharth-droid/limctl">Source</a><a href="https://github.com/siddharth-droid/limctl/issues">Report a problem</a><a href="https://github.com/siddharth-droid/limctl/blob/main/SECURITY.md">Security</a><a href="https://github.com/siddharth-droid/limctl/blob/main/LICENSE">MIT licence</a><a href="#privacy">Privacy</a></nav><p>This page sets no cookies and counts no visits. Claude, Codex and Antigravity belong to their owners, who have nothing to do with limctl.</p></footer>
 </body>
 </html>

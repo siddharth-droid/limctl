@@ -97,7 +97,7 @@ func (s *Supervisor) WorkspaceDiff(ctx context.Context, id, path string) (diff s
 }
 
 // agentProcesses are the agents' own helpers, as opposed to commands they run.
-var agentProcesses = map[string]bool{"codex": true, "claude": true, "node": true, "MainThread": true, "bwrap": true, "codex-linux-san": true, "agctl": true}
+var agentProcesses = map[string]bool{"codex": true, "claude": true, "node": true, "MainThread": true, "bwrap": true, "codex-linux-san": true, "limctl": true}
 
 // RunningCommands names commands an owned agent has running, whatever its turn state says. Interrupting
 // a Codex turn, for example, leaves its command running.

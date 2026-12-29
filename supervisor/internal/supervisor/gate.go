@@ -14,7 +14,7 @@ import (
 	"agent-supervisor/internal/schema"
 )
 
-// Claude Code asks its PreToolUse hook before every tool, and `agctl hook` asks here. File tools are
+// Claude Code asks its PreToolUse hook before every tool, and `limctl hook` asks here. File tools are
 // left to Claude's --restricted mode, which confines them to the workspace. Commands need a person.
 // Everything else is refused.
 func (s *Supervisor) gate(ctx context.Context, env ipc.HookEnvelope) (ipc.Decision, string) {

@@ -78,7 +78,7 @@ func (s *Supervisor) readCodex(ctx context.Context) error {
 		ask[observe.HostWindows] = func() (codexlimits.Answer, error) { return s.codexOnWindows(ctx) }
 	}
 	if len(ask) == 0 {
-		return conflict("Codex is not available to agctl, neither here nor on Windows")
+		return conflict("Codex is not available to limctl, neither here nor on Windows")
 	}
 	var wg sync.WaitGroup
 	var mu sync.Mutex
@@ -134,7 +134,7 @@ func (s *Supervisor) readCodex(ctx context.Context) error {
 func (s *Supervisor) codexOnWindows(ctx context.Context) (codexlimits.Answer, error) {
 	var none codexlimits.Answer
 	if _, err := os.Stat(s.cfg.WindowsHelper); s.cfg.WindowsHelper == "" || err != nil {
-		return none, conflict("The Windows helper, agctl-winobserve.exe, is not next to agctl")
+		return none, conflict("The Windows helper, limctl-winobserve.exe, is not next to limctl")
 	}
 	ctx, cancel := context.WithTimeout(ctx, 50*time.Second)
 	defer cancel()

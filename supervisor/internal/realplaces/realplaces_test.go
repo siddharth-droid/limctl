@@ -22,13 +22,13 @@ func TestMain(m *testing.M) {
 func TestRealFoldersAreRecognised(t *testing.T) {
 	tmp := t.TempDir()
 	home := filepath.Join(tmp, "me")
-	r := places{bases: []string{home, filepath.Join(home, "AppData", "Local")}, private: []string{filepath.Join(home, ".claude"), filepath.Join(home, "AppData", "Local", "agctl")}}
-	for _, d := range []string{".claude", "AppData/Local/agctl", "AppData/Local/Temp", "work"} {
+	r := places{bases: []string{home, filepath.Join(home, "AppData", "Local")}, private: []string{filepath.Join(home, ".claude"), filepath.Join(home, "AppData", "Local", "limctl")}}
+	for _, d := range []string{".claude", "AppData/Local/limctl", "AppData/Local/Temp", "work"} {
 		_ = os.MkdirAll(filepath.Join(home, d), 0o755)
 	}
 	for p, ok := range map[string]bool{
 		home: false, tmp: false, filepath.Dir(tmp): false, filepath.Join(home, ".claude"): false, filepath.Join(home, ".claude", "deeper", "still"): false,
-		filepath.Join(home, "work", "..", ".claude"): false, filepath.Join(home, "AppData", "Local"): false, filepath.Join(home, "AppData", "Local", "agctl"): false, "": false, "relative": false,
+		filepath.Join(home, "work", "..", ".claude"): false, filepath.Join(home, "AppData", "Local"): false, filepath.Join(home, "AppData", "Local", "limctl"): false, "": false, "relative": false,
 		filepath.Join(home, "AppData", "Local", "Temp", "x"): true, filepath.Join(home, "work"): true, filepath.Join(home, ".claude2"): true, filepath.Join(tmp, "other"): true,
 	} {
 		if err := r.check(map[string]string{"IT": p}); (err == nil) != ok {
@@ -41,7 +41,7 @@ func TestRealFoldersAreRecognised(t *testing.T) {
 		}
 	}
 	if runtime.GOOS != "windows" {
-		for p, ok := range map[string]bool{"/mnt/c/Users/me/.claude": false, "/mnt/c/Users/me/.codex/x": false, "/mnt/c/Users/me/AppData/Local/agctl": false, "/mnt/c/users/me": false,
+		for p, ok := range map[string]bool{"/mnt/c/Users/me/.claude": false, "/mnt/c/Users/me/.codex/x": false, "/mnt/c/Users/me/AppData/Local/limctl": false, "/mnt/c/users/me": false,
 			"/mnt/c/Users/me/AppData/Local": false, "/mnt/c/Users/me/AppData/Local/Temp/x": true, "/mnt/d/work": true} {
 			if err := r.check(map[string]string{"IT": p}); (err == nil) != ok {
 				t.Errorf("%q: %v", p, err)

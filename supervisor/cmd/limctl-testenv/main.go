@@ -1,9 +1,9 @@
 //go:build linux
 
-// Command agctl-testenv runs an experiment so that it cannot find the developer's own logins or settings
+// Command limctl-testenv runs an experiment so that it cannot find the developer's own logins or settings
 // by accident, and reports afterwards whether any of them changed.
 //
-//	agctl-testenv -profile DIR [-codex-home DIR] [-claude-home DIR] [-allow-default codex,claude] -- command...
+//	limctl-testenv -profile DIR [-codex-home DIR] [-claude-home DIR] [-allow-default codex,claude] -- command...
 //
 // Everything a provider reads by default points into the profile. Using a real login has to be asked for by
 // naming its directory, and naming a default directory also needs -allow-default.
@@ -27,13 +27,13 @@ import (
 func main() {
 	code, err := run(os.Args[1:])
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "agctl-testenv:", err)
+		fmt.Fprintln(os.Stderr, "limctl-testenv:", err)
 	}
 	os.Exit(code)
 }
 
 func run(args []string) (int, error) {
-	fs := flag.NewFlagSet("agctl-testenv", flag.ContinueOnError)
+	fs := flag.NewFlagSet("limctl-testenv", flag.ContinueOnError)
 	var o options
 	fs.StringVar(&o.profile, "profile", "", "directory for this experiment; created if missing")
 	fs.StringVar(&o.codex, "codex-home", "", "use this CODEX_HOME instead of an empty one")
@@ -66,12 +66,12 @@ func run(args []string) (int, error) {
 	}
 	changed := compare(before, fingerprint(places))
 	for _, line := range changed {
-		fmt.Fprintln(os.Stderr, "agctl-testenv: changed during the run:", line)
+		fmt.Fprintln(os.Stderr, "limctl-testenv: changed during the run:", line)
 	}
 	if len(changed) == 0 {
-		fmt.Fprintln(os.Stderr, "agctl-testenv: no default settings changed")
+		fmt.Fprintln(os.Stderr, "limctl-testenv: no default settings changed")
 	} else if code == 0 {
-		fmt.Fprintln(os.Stderr, "agctl-testenv: your own sessions may be the cause; nothing was put back")
+		fmt.Fprintln(os.Stderr, "limctl-testenv: your own sessions may be the cause; nothing was put back")
 		code = 3
 	}
 	return code, runErr

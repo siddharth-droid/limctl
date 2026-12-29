@@ -1,7 +1,7 @@
 // The small parts every page is made of.
 import { h } from "./dom.js";
 
-// Drawn for agctl on a 16 by 16 grid, one stroke width. Icons are never the only label.
+// Drawn for limctl on a 16 by 16 grid, one stroke width. Icons are never the only label.
 const shapes = {
   check: "M3 8.5l3 3 7-7", arrow: "M1.5 8h13M10 3.5L14.5 8 10 12.5", x: "M4 4l8 8M12 4l-8 8", plus: "M8 3v10M3 8h10", chevron: "M6 3.5L10.5 8 6 12.5", back: "M10 3.5L5.5 8 10 12.5", menu: "M2.5 4.5h11M2.5 8h11M2.5 11.5h11", help: "M5.8 6a2.2 2.2 0 114 1.3c-.9.9-1.8 1.2-1.8 2.4M8 12.2v.3",
   grid: "M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z", eye: "M1.5 8S4 3.7 8 3.7 14.5 8 14.5 8 12 12.3 8 12.3 1.5 8 1.5 8M8 6.2a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6", inbox: "M2 9l2-6h8l2 6v4H2zM2 9h3.5l1 1.8h3L10.5 9H14", box: "M8 1.8l5.5 3v6.4L8 14.2l-5.5-3V4.8zM2.5 4.8L8 7.8l5.5-3M8 7.8v6.4",

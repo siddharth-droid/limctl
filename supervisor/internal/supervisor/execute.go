@@ -354,7 +354,7 @@ func (s *Supervisor) reportInterruptedCopies() {
 		id, tool, _ := strings.Cut(r.Owner, " ")
 		s.cfg.Log.Error("a copy of a command's changes was interrupted", "session", id, "applied", len(r.Applied), "not_applied", len(r.NotApplied), "unclear", len(r.Unclear))
 		var text strings.Builder
-		fmt.Fprintf(&text, "agctl stopped while it was copying a command's changes into %s. The copy is incomplete, and it was not continued. The command was not run again.", r.Workspace)
+		fmt.Fprintf(&text, "limctl stopped while it was copying a command's changes into %s. The copy is incomplete, and it was not continued. The command was not run again.", r.Workspace)
 		for _, part := range []struct {
 			what  string
 			paths []string

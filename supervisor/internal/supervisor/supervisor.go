@@ -31,7 +31,7 @@ import (
 
 type Config struct {
 	StateDir        string
-	AgctlBin        string // this executable, run by Claude Code hooks
+	LimctlBin       string // this executable, run by Claude Code hooks
 	ClaudeBin       string // empty: search PATH
 	CodexBin        string
 	CodexHome       string
@@ -39,7 +39,7 @@ type Config struct {
 	Demo            bool     // providers are simulated
 	ObserverOnly    bool     // watch, and refuse everything else
 	Discover        bool     // look for agents started outside the supervisor
-	WindowsHelper   string   // agctl-winobserve.exe; empty: Windows is not watched
+	WindowsHelper   string   // limctl-winobserve.exe; empty: Windows is not watched
 	ApprovalTimeout time.Duration
 	ReviewTime      time.Duration // how long a review must be open before it can approve
 	Bwrap           string        // bubblewrap, which isolates approved commands; empty: search PATH

@@ -14,7 +14,7 @@ import (
 // Install says where everything is. All paths are absolute.
 type Install struct {
 	Settings string // Claude Code's settings.json of the user
-	Program  string // agctl, or its Windows helper
+	Program  string // limctl, or its Windows helper
 	Limits   string // where readings are stored
 	Record   string // where the change is remembered, for the undo
 	Flag     string // what the user adds to the commands to mean this place
@@ -42,19 +42,19 @@ type Plan struct {
 
 var (
 	// ErrOn means that there is nothing to do.
-	ErrOn = errors.New("the status line already reports limits to agctl")
+	ErrOn = errors.New("the status line already reports limits to limctl")
 	// ErrOff means that there is nothing to undo.
-	ErrOff = errors.New("agctl has not changed this status line")
+	ErrOff = errors.New("limctl has not changed this status line")
 )
 
 func shQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'" }
 
-// command builds the setting. If agctl is removed or cannot run, the user's own status line still gets its
+// command builds the setting. If limctl is removed or cannot run, the user's own status line still gets its
 // complete input. That status line is the last part of the pipe, in the same shell as before, so its output,
 // errors and result are what Claude Code sees.
 func (in Install) command(original string) (string, error) {
 	if !in.Shell {
-		return "", errors.New("Claude Code runs status lines with PowerShell here, which agctl does not support yet. With Git for Windows installed it uses Git Bash. Nothing was changed")
+		return "", errors.New("Claude Code runs status lines with PowerShell here, which limctl does not support yet. With Git for Windows installed it uses Git Bash. Nothing was changed")
 	}
 	p, f := shQuote(filepath.ToSlash(in.Program)), shQuote(filepath.ToSlash(in.Limits))
 	if original == "" {
@@ -194,7 +194,7 @@ func (in Install) On() (Plan, error) {
 	return p, nil
 }
 
-// Off works out how to undo the change. It touches only what agctl wrote, and only if it is still as written.
+// Off works out how to undo the change. It touches only what limctl wrote, and only if it is still as written.
 func (in Install) Off() (Plan, error) {
 	c, ok := in.record()
 	if !ok {
@@ -219,7 +219,7 @@ func (in Install) Off() (Plan, error) {
 		if !strings.Contains(text, filepath.ToSlash(in.Limits)) {
 			return p, ErrOff // the user has a status line of their own again
 		}
-		return p, fmt.Errorf("the status line in %s was edited after agctl changed it, so agctl leaves it alone. Take out the part that names agctl by hand", c.Settings)
+		return p, fmt.Errorf("the status line in %s was edited after limctl changed it, so limctl leaves it alone. Take out the part that names limctl by hand", c.Settings)
 	}
 	p.Before = string(doc[line.start:line.end])
 	switch {
@@ -231,7 +231,7 @@ func (in Install) Off() (Plan, error) {
 		}
 		p.After = string(p.new[l.start:l.end])
 	case !onlyOurs(doc[line.start:line.end]):
-		return p, fmt.Errorf("someone added more settings to the status line in %s, so agctl leaves it alone. Remove \"statusLine\" by hand if you do not need them", c.Settings)
+		return p, fmt.Errorf("someone added more settings to the status line in %s, so limctl leaves it alone. Remove \"statusLine\" by hand if you do not need them", c.Settings)
 	case c.Inserted != "" && bytes.HasPrefix(doc[bytes.IndexByte(doc, '{')+1:], []byte(c.Inserted)):
 		at := bytes.IndexByte(doc, '{') + 1
 		p.new = splice(doc, at, at+len(c.Inserted), "")
@@ -301,7 +301,7 @@ func (in Install) Apply(p Plan) error {
 	return err
 }
 
-// IsOn reports whether the status line in the settings is the one agctl wrote.
+// IsOn reports whether the status line in the settings is the one limctl wrote.
 func (in Install) IsOn() bool {
 	c, ok := in.record()
 	if !ok {

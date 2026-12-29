@@ -51,7 +51,7 @@ func setup(args []string) error {
 			}
 		}
 		if *a.bin == "" {
-			fmt.Printf("%-7s not found; set it with: agctl setup --%s-bin <path>\n", a.name, a.name)
+			fmt.Printf("%-7s not found; set it with: limctl setup --%s-bin <path>\n", a.name, a.name)
 			continue
 		}
 		if *a.bin, err = filepath.Abs(*a.bin); err != nil {
@@ -81,7 +81,7 @@ func setup(args []string) error {
 	if err := config.Save(path, c); err != nil {
 		return err
 	}
-	fmt.Printf("\nSaved to %s\nStart with: agctl\n", path)
+	fmt.Printf("\nSaved to %s\nStart with: limctl\n", path)
 	return nil
 }
 
@@ -106,11 +106,11 @@ func isolation(c *config.Config) error {
 	}
 	for _, dir := range c.ExtraPath {
 		if t := filepath.Dir(dir); filepath.Base(dir) == "bin" && !slices.Contains(c.Toolchains, t) {
-			fmt.Printf("%-7s isolated commands cannot see %s; to allow that: agctl setup --toolchain %s\n", "note", t, t)
+			fmt.Printf("%-7s isolated commands cannot see %s; to allow that: limctl setup --toolchain %s\n", "note", t, t)
 		}
 	}
 	if c.Bwrap == "" {
-		fmt.Printf("%-7s not found, so commands cannot be isolated; install bubblewrap, or: agctl setup --bwrap <path>\n", "bwrap")
+		fmt.Printf("%-7s not found, so commands cannot be isolated; install bubblewrap, or: limctl setup --bwrap <path>\n", "bwrap")
 		return nil
 	}
 	fmt.Printf("%-7s %s\n", "bwrap", c.Bwrap)

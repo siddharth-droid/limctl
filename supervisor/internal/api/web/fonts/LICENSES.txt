@@ -1,4 +1,4 @@
-Three typefaces are part of agctl's dashboard, unchanged: Geist and Geist Pixel Square from the npm package geist 1.10.0,
+Three typefaces are part of limctl's dashboard, unchanged: Geist and Geist Pixel Square from the npm package geist 1.10.0,
 and Geist Mono as the Latin subset of the Fontsource package 6.0.1.
 
 ==== geist, geist-pixel, geist-mono ====

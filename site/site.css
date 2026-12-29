@@ -1,4 +1,4 @@
-/* The page about agctl. */
+/* The page about limctl. */
 @font-face { font-family: Geist; font-weight: 100 900; font-display: swap; src: url(fonts/geist.woff2) format("woff2"); }
 @font-face { font-family: GeistMono; font-weight: 100 900; font-display: swap; src: url(fonts/geist-mono.woff2) format("woff2"); }
 @font-face { font-family: GeistPixel; font-display: swap; src: url(fonts/geist-pixel.woff2) format("woff2"); }
@@ -8,7 +8,9 @@
 body { background: var(--frame); color: var(--ink); font: 16px/24px var(--show); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3 { font-weight: 500; text-wrap: balance; } h1 { font-size: 72px; line-height: 1; letter-spacing: -.055em; } h2 { font-size: 48px; line-height: 1; letter-spacing: -.05em; } h3 { font-size: 30px; line-height: 36px; letter-spacing: -.035em; } p, li { text-wrap: pretty; } a { color: inherit; } code, pre { font-family: var(--mono); } p code { font-size: .93em; color: var(--ink); } strong, b { font-weight: 600; }
 :focus-visible { outline: 2px solid var(--hot); outline-offset: 4px; border-radius: 4px; } .icon { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .skip { position: fixed; z-index: 9; left: 16px; top: -64px; padding: 8px 12px; border-radius: 8px; background: var(--ink); color: var(--frame); } .skip:focus { top: 16px; }
-.mark { font: 24px/24px var(--pixel); letter-spacing: -.02em; text-decoration: none; }
+.mark { font: 24px/24px var(--pixel); letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+/* limctl opens to "limit control" and closes again. site.js measures the letters in between. */
+.mark b { font-weight: inherit; } .mark i { display: inline-block; vertical-align: bottom; overflow: clip; white-space: pre; font-style: normal; color: var(--dim); width: 0; opacity: 0; transition: width .6s var(--ease), opacity .4s var(--ease); } .mark:is(.open, :hover, :focus-visible) i { width: var(--w, 0); opacity: 1; }
 .bar { position: fixed; z-index: 5; top: 16px; left: 50%; translate: -50%; display: flex; align-items: center; gap: 32px; padding: 8px 8px 8px 24px; border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(16px); } .links { display: flex; gap: 24px; } .links a { color: var(--mid); font-size: 14px; line-height: 20px; text-decoration: none; transition: color .3s var(--ease); } .links a:is(:hover, [aria-current]) { color: var(--ink); }
 .button, .small-button { display: inline-flex; align-items: center; gap: 12px; background: var(--ink); color: var(--frame); font-weight: 600; text-decoration: none; transition: background-color .3s var(--ease), transform .3s var(--ease); } .button { padding: 16px 16px 16px 24px; border-radius: 12px; } .small-button { padding: 8px 12px; border-radius: 8px; font-size: 14px; line-height: 20px; } .button:hover, .small-button:hover { background: #fff; } .button:active, .small-button:active { transform: scale(.98); } .button .icon { transition: transform .5s var(--ease); } .button:hover .icon { transform: translateX(4px); }
 

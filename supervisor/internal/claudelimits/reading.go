@@ -27,7 +27,7 @@ var Windows = map[string]time.Duration{"five_hour": 5 * time.Hour, "seven_day": 
 type Window struct {
 	Used     float64 `json:"used_percent"`
 	ResetsAt int64   `json:"resets_at"` // Unix seconds
-	// ReceivedAt is when agctl last got this value from a new answer, in Unix milliseconds. Claude Code measured
+	// ReceivedAt is when limctl last got this value from a new answer, in Unix milliseconds. Claude Code measured
 	// it then or a little earlier, and does not say when.
 	ReceivedAt int64 `json:"received_at,omitempty"`
 	// Lower is a smaller value that another session reported since, when it cannot be told which of the two is
@@ -51,8 +51,8 @@ type Reading struct {
 }
 
 var (
-	// ErrNewer means that a later version of agctl wrote the file. It is left as it is.
-	ErrNewer = errors.New("the stored readings come from a newer version of agctl")
+	// ErrNewer means that a later version of limctl wrote the file. It is left as it is.
+	ErrNewer = errors.New("the stored readings come from a newer version of limctl")
 	// ErrDamaged means that the file is not a reading.
 	ErrDamaged = errors.New("the stored readings are damaged")
 )
@@ -77,7 +77,7 @@ type Session struct {
 	// Worked is how long the session has waited for answers in total, in milliseconds. It grows with every answer
 	// and with nothing else.
 	Worked  int64 `json:"worked"`
-	ShownAt int64 `json:"shown_at"` // when agctl last saw this report, in Unix milliseconds
+	ShownAt int64 `json:"shown_at"` // when limctl last saw this report, in Unix milliseconds
 }
 
 type Report struct {
@@ -157,7 +157,7 @@ func repeats(report, earlier map[string]Window) bool {
 // hours if need be. A report does not say when it was measured or for which account. What can be known is this:
 //
 //   - A session has a new answer when the time it worked has grown. Otherwise it repeats itself.
-//   - An answer is newer than everything agctl had received when that session last showed something else.
+//   - An answer is newer than everything limctl had received when that session last showed something else.
 //   - If one session's use goes down within a window, the limit was lowered before its reset.
 //   - Within one window use otherwise only grows. So a higher number is newer than a lower one, and so is
 //     everything that was measured with it.
@@ -272,7 +272,7 @@ func (r *Reading) remember(key string, s Session, now time.Time) {
 	}
 }
 
-// Clear forgets everything received so far. It leaves a note of the time, so that agctl forgets its history too.
+// Clear forgets everything received so far. It leaves a note of the time, so that limctl forgets its history too.
 func Clear(path string, now time.Time) error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return err
@@ -385,7 +385,7 @@ func write(path string, r Reading) error {
 
 // replaceFile writes a complete file beside the old one and then puts it in place.
 func replaceFile(path string, b []byte, mode os.FileMode) error {
-	f, err := os.CreateTemp(filepath.Dir(path), ".agctl-*")
+	f, err := os.CreateTemp(filepath.Dir(path), ".limctl-*")
 	if err != nil {
 		return err
 	}

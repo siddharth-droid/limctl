@@ -12,11 +12,11 @@ import (
 	"agent-supervisor/internal/config"
 )
 
-// uninstall undoes what agctl changed elsewhere and removes the programs. Data stays unless asked otherwise.
+// uninstall undoes what limctl changed elsewhere and removes the programs. Data stays unless asked otherwise.
 func uninstall(args []string) error {
 	fs := flag.NewFlagSet("uninstall", flag.ExitOnError)
 	yes := fs.Bool("yes", false, "do not ask")
-	data := fs.Bool("data", false, "also delete agctl's own data and settings")
+	data := fs.Bool("data", false, "also delete limctl's own data and settings")
 	_ = fs.Parse(args)
 	in := bufio.NewReader(os.Stdin)
 	ask := func(q string) bool {
@@ -32,9 +32,9 @@ func uninstall(args []string) error {
 	if err != nil {
 		return err
 	}
-	stays := false // a status line that still names agctl
+	stays := false // a status line that still names limctl
 	if inst.IsOn() {
-		if ask("Claude Code's status line reports limits to agctl. Put it back as it was?") {
+		if ask("Claude Code's status line reports limits to limctl. Put it back as it was?") {
 			if err := claudelimits.CLI([]string{"off", "--yes"}, inst, where, nil, os.Stdout); err != nil {
 				return err
 			}
@@ -44,7 +44,7 @@ func uninstall(args []string) error {
 	helper := helperPath()
 	if helper != "" && (*yes || ask("Do the same on Windows, if it was turned on there?")) {
 		if err := windowsLimits([]string{"off", "--yes"}); err != nil {
-			fmt.Fprintln(os.Stderr, "agctl:", err)
+			fmt.Fprintln(os.Stderr, "limctl:", err)
 		}
 	}
 
@@ -62,7 +62,7 @@ func uninstall(args []string) error {
 			dirs = append(dirs, d)
 		}
 	}
-	if *data && !stays && len(dirs) > 0 && ask(fmt.Sprintf("Delete agctl's data in %s?", strings.Join(dirs, ", "))) {
+	if *data && !stays && len(dirs) > 0 && ask(fmt.Sprintf("Delete limctl's data in %s?", strings.Join(dirs, ", "))) {
 		for _, d := range dirs {
 			if err := os.RemoveAll(d); err != nil {
 				return err
@@ -84,7 +84,7 @@ func uninstall(args []string) error {
 		fmt.Println("The programs are removed.")
 	}
 	if stays {
-		fmt.Println("The status line still names agctl. That does no harm: without agctl your own status line gets everything directly.")
+		fmt.Println("The status line still names limctl. That does no harm: without limctl your own status line gets everything directly.")
 	}
 	if len(dirs) > 0 {
 		fmt.Printf("\nStill there: readings of your limits, sessions, saved conversations and settings, in\n  %s\nDelete these folders if you do not need them.\n", strings.Join(dirs, "\n  "))

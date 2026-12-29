@@ -179,8 +179,8 @@ func MapClaudeHooksFile(path string, rctx ReplayContext) ([]schema.NormalizedEve
 	return events, scanner.Err()
 }
 
-// RunTool is the name Claude Code gives to the supervisor's own tool for running a command (`agctl mcp`).
-const RunTool = "mcp__agctl__run"
+// RunTool is the name Claude Code gives to the supervisor's own tool for running a command (`limctl mcp`).
+const RunTool = "mcp__limctl__run"
 
 // runTime returns how long Claude Code says a tool ran. For the supervisor's own tool that includes the wait
 // for an approval, so it is left out: the supervisor measures those commands itself.

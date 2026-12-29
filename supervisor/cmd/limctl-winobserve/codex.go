@@ -49,7 +49,7 @@ func codexQuota() error {
 	}()
 	job, err := newContainer()
 	if err != nil {
-		return errors.New("Windows did not let agctl contain Codex, so it was not started")
+		return errors.New("Windows did not let limctl contain Codex, so it was not started")
 	}
 	programs, broken := codexlimits.Find(codexPlaces())
 	a := codexlimits.Answer{Problem: "Codex was not found on Windows"}

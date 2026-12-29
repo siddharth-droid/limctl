@@ -339,7 +339,7 @@ func gitView(ctx context.Context, ws string, data func(string) (string, error)) 
 	}
 	dir, args := filepath.Join(ws, ".git"), []string{}
 	if d.Linked {
-		dir = "/run/agctl-git"
+		dir = "/run/limctl-git"
 		fd, err := data("gitdir: " + dir + "\n")
 		if err != nil {
 			return nil, err

@@ -2,7 +2,7 @@
 import * as data from "./data.mjs";
 
 const scene = new URLSearchParams(location.search).get("scene") ?? "observer", base = await (await fetch("base.json")).json(), real = window.fetch.bind(window), gone = new Set();
-for (const [k, v] of [["agctl-token", "demo"], ["agctl-theme", "dark"]]) try { localStorage.setItem(k, v); } catch { /* it still works, after a sign-in */ }
+for (const [k, v] of [["limctl-token", "demo"], ["limctl-theme", "dark"]]) try { localStorage.setItem(k, v); } catch { /* it still works, after a sign-in */ }
 const json = (v, status = 200) => new Response(JSON.stringify(v), { status, headers: { "Content-Type": "application/json" } });
 const stream = (text, signal) => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(text)); signal?.addEventListener("abort", () => { try { c.close(); } catch { /* closed already */ } }); } }), { headers: { "Content-Type": "text/event-stream" } });
 const now = () => { const o = data.overview(scene, base); o.demo = false; o.approvals = o.approvals.filter((a) => !gone.has(a.id)); o.attention = o.attention.filter((a) => !gone.has(a.id)); for (const s of o.sessions) if (s.state === "awaiting_approval" && !o.approvals.some((a) => a.session_id === s.id)) s.state = "running"; return o; };

@@ -26,7 +26,7 @@ codex-home/
 .claude/settings.local.json
 
 # Build output, caches, editors
-/supervisor/agctl
+/supervisor/limctl
 /supervisor/bin/
 *.exe
 *.test

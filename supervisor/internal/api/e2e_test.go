@@ -39,7 +39,7 @@ func TestMain(m *testing.M) {
 	case "statusline":
 		claudelimits.Tap(os.Args[2:], os.Stdin, os.Stdout)
 		return
-	case "agctl":
+	case "limctl":
 		if os.Args[1] == "mcp" {
 			os.Exit(mcpcmd.Run(os.Args[2:], os.Stdin, os.Stdout, os.Stderr))
 		}
@@ -72,7 +72,7 @@ func TestMain(m *testing.M) {
 
 func testConfig(root string) supervisor.Config {
 	bin := filepath.Join(root, "bin")
-	return supervisor.Config{StateDir: filepath.Join(root, "state"), AgctlBin: bin + "/agctl", ClaudeBin: bin + "/claude", CodexBin: bin + "/codex",
+	return supervisor.Config{StateDir: filepath.Join(root, "state"), LimctlBin: bin + "/limctl", ClaudeBin: bin + "/claude", CodexBin: bin + "/codex",
 		CodexHome: filepath.Join(root, "codex-home"), ApprovalTimeout: 20 * time.Second, Bwrap: os.Getenv("AGSUP_BWRAP")}
 }
 
@@ -97,7 +97,7 @@ func newRoot(t *testing.T, step string) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, r := range []string{"claude", "codex", "agctl"} {
+	for _, r := range []string{"claude", "codex", "limctl"} {
 		script := fmt.Sprintf("#!/bin/sh\nTEST_ROLE=%s FAKE_AGENT_STEP=%s exec '%s' \"$@\"\n", r, step, self)
 		if err := os.WriteFile(filepath.Join(root, "bin", r), []byte(script), 0o700); err != nil {
 			t.Fatal(err)
@@ -113,7 +113,7 @@ func newRoot(t *testing.T, step string) string {
 	return root
 }
 
-// refuseRealPlaces stops a test before anything starts if it could reach the developer's own agctl, settings or logins.
+// refuseRealPlaces stops a test before anything starts if it could reach the developer's own limctl, settings or logins.
 func refuseRealPlaces(t *testing.T, cfg supervisor.Config, root string) {
 	t.Helper()
 	err := errors.Join(realplaces.Isolated(), realplaces.Check(map[string]string{"the state directory": cfg.StateDir, "CodexHome": cfg.CodexHome}))

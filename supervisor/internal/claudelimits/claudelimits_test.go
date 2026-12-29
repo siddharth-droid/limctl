@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-// The test binary stands in for agctl.
+// The test binary stands in for limctl.
 func TestMain(m *testing.M) {
 	if len(os.Args) > 1 && os.Args[1] == "statusline" {
 		switch os.Getenv("TAP_FAULT") {
@@ -120,16 +120,16 @@ var stories = map[string][]said{
 		{0, "A", 1, 20, 42, "20@0 42@0"}, {50, "B", 1, 35, 42, "35@50 42@50"}, {60, "B", 1, 35, 42, "35@50 42@50"}, {100, "B", 2, 20, 42, "20@100 42@100"}},
 	"only the weekly limit is lowered": {
 		{0, "A", 1, 35, 90, "35@0 90@0"}, {100, "B", 0, -1, -1, "35@0 90@0"}, {110, "B", 1, 36, 1, "36@110 1@110"}},
-	"the weekly limit is lowered, told by a session agctl has not met": {
+	"the weekly limit is lowered, told by a session limctl has not met": {
 		{0, "A", 1, 35, 90, "35@0 90@0"}, {110, "B", 5, 36, 1, "36@110 1@110"}},
 
-	"a session agctl has not met reports a lower number: old or new?": {
+	"a session limctl has not met reports a lower number: old or new?": {
 		{0, "A", 1, 35, 42, "35@0 42@0"}, {100, "B", 7, 2, 42, "35?2@0 42@0"}, {110, "A", 1, 35, 42, "35?2@0 42@0"}, {200, "B", 8, 3, 42, "3@200 42@200"}},
 	"the same, and the higher number is confirmed": {
 		{0, "A", 1, 35, 42, "35@0 42@0"}, {100, "B", 7, 20, 40, "35?20@0 42?40@0"}, {200, "A", 2, 35, 42, "35@200 42@200"}},
 	"the same, and use goes on": {
 		{0, "A", 1, 35, 42, "35@0 42@0"}, {100, "B", 7, 20, 42, "35?20@0 42@0"}, {200, "A", 2, 36, 42, "36@200 42@200"}},
-	"one point less from a session agctl has not met is not worth a doubt": {
+	"one point less from a session limctl has not met is not worth a doubt": {
 		{0, "A", 1, 35, 42, "35@0 42@0"}, {1, "B", 7, 34, 42, "35@0 42@0"}},
 	"an old report has a limit the store lacks": {
 		{0, "A", 1, -1, 60, "- 60@0"}, {10, "B", 7, 7, 50, "7@10 60?50@0"}},
@@ -207,7 +207,7 @@ func TestResetTimesThatDoNotFit(t *testing.T) {
 			{said{0, "A", 1, 80, 90, "80@0 90@0"}, 9000, 300000, false}, {said{50, "B", 0, -1, -1, "80@0 90@0"}, 0, 0, false}, {said{100, "B", 1, -1, 10, "- 10@100"}, 0, 100000, true}},
 		"an early reset that starts a new window": {
 			{said{0, "A", 1, 80, 90, "80@0 90@0"}, 9000, 300000, false}, {said{100, "A", 2, 1, 90, "1@100 90@100"}, 17000, 300000, true}, {said{110, "B", 1, 80, 90, "1@100 90@100"}, 9000, 300000, true}},
-		"a session agctl has not met reports other reset times: only its next answer counts": {
+		"a session limctl has not met reports other reset times: only its next answer counts": {
 			{said{0, "A", 1, 80, 90, "80@0 90@0"}, 9000, 300000, false}, {said{100, "B", 7, 5, 10, "80@0 90@0"}, 12000, 500000, true}, {said{200, "B", 8, 6, 10, "6@200 10@200"}, 12000, 500000, true}},
 		"the user signs in to another account in the same session": {
 			{said{0, "A", 1, 80, 90, "80@0 90@0"}, 9000, 300000, false}, {said{5, "B", 1, 81, 90, "81@5 90@5"}, 9000, 300000, false}, {said{100, "A", 2, 5, 10, "5@100 10@100"}, 12000, 500000, true}},
@@ -334,7 +334,7 @@ func TestMessagesNameThePlace(t *testing.T) {
 		_ = CLI([]string{"on", "--yes"}, in, "x", nil, &on)
 		_ = CLI([]string{"off", "--yes"}, in, "x", nil, &off)
 		_ = CLI(nil, in, "x", nil, &off)
-		if !strings.HasSuffix(on.String(), "Undo: agctl claude-limits off"+flag+"\n") || !strings.Contains(off.String(), "agctl claude-limits on"+flag+"\n") {
+		if !strings.HasSuffix(on.String(), "Undo: limctl claude-limits off"+flag+"\n") || !strings.Contains(off.String(), "limctl claude-limits on"+flag+"\n") {
 			t.Errorf("%q: %s%s", flag, &on, &off)
 		}
 	}
@@ -342,7 +342,7 @@ func TestMessagesNameThePlace(t *testing.T) {
 
 func newInstall(t *testing.T) Install {
 	d := t.TempDir()
-	return Install{Settings: d + "/claude/settings.json", Program: d + "/it's agctl/agctl", Limits: d + "/state dir/claude-limits.json", Record: d + "/config/status-line.json", Shell: true}
+	return Install{Settings: d + "/claude/settings.json", Program: d + "/it's limctl/limctl", Limits: d + "/state dir/claude-limits.json", Record: d + "/config/status-line.json", Shell: true}
 }
 
 func (in Install) write(t *testing.T, s string) {
@@ -524,7 +524,7 @@ func run(t *testing.T, command string, stdin []byte, env ...string) (seen string
 	return fmt.Sprintf("out %q err %q exit %d", out.String(), errs.String(), c.ProcessState.ExitCode()), time.Since(began)
 }
 
-// A status line of the user's must not be able to tell that agctl is there, or that it is not.
+// A status line of the user's must not be able to tell that limctl is there, or that it is not.
 func TestOwnStatusLineBehavesTheSame(t *testing.T) {
 	r := rand.New(rand.NewSource(1))
 	noise := make([]byte, 300_000)
@@ -626,7 +626,7 @@ func TestManySessionsAtOnceLeaveAWholeFile(t *testing.T) {
 	for range 8 {
 		<-done
 	}
-	if left, _ := filepath.Glob(filepath.Dir(path) + "/.agctl-*"); len(left) > 0 {
+	if left, _ := filepath.Glob(filepath.Dir(path) + "/.limctl-*"); len(left) > 0 {
 		t.Errorf("left behind: %v", left)
 	}
 }

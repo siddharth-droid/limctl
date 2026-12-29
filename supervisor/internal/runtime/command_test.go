@@ -54,7 +54,7 @@ func layers(t *testing.T) string {
 	cache, err := os.UserCacheDir()
 	must(t, err)
 	must(t, os.MkdirAll(cache, 0o700))
-	dir, err := os.MkdirTemp(cache, "agctl-layers-")
+	dir, err := os.MkdirTemp(cache, "limctl-layers-")
 	must(t, err)
 	t.Cleanup(func() { _ = RemoveLayers(dir) })
 	return dir

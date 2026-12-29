@@ -31,7 +31,7 @@ func find() (places, error) {
 		for _, d := range []string{".claude", ".codex", ".gemini", ".vscode"} {
 			p.private = append(p.private, filepath.Join(at[i], d))
 		}
-		p.private = append(p.private, filepath.Join(at[i+1], "agctl"), filepath.Join(at[i+1], "Programs"), filepath.Join(at[i+2], "npm"))
+		p.private = append(p.private, filepath.Join(at[i+1], "limctl"), filepath.Join(at[i+1], "agctl"), filepath.Join(at[i+1], "Programs"), filepath.Join(at[i+2], "npm"))
 	}
 	return p, nil
 }

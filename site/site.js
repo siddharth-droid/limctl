@@ -3,6 +3,10 @@ import { timeline } from "./timeline.js";
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, all = (s) => [...document.querySelectorAll(s)];
 timeline(document.querySelector(".time"));
 
+// The name says what it is short for: once at the start, and again when pointed at.
+document.fonts.ready.then(() => { for (const i of all(".mark i")) i.style.setProperty("--w", `${i.scrollWidth}px`); });
+const mark = document.querySelector(".bar .mark"); setTimeout(() => mark.classList.remove("open"), calm ? 0 : 2600);
+
 for (const b of all(".code button")) b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(b.nextElementSibling.textContent); b.textContent = "Copied"; } catch { b.textContent = "Select it"; }
   setTimeout(() => { b.textContent = "Copy"; }, 1600);
