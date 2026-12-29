@@ -107,7 +107,6 @@ func Map(in map[string]any) map[string]any {
 	return out
 }
 
-// Value recursively redacts strings in maps and slices.
 func Value(v any) any {
 	switch t := v.(type) {
 	case string:

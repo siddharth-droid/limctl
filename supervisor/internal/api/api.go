@@ -22,7 +22,6 @@ import (
 //go:embed web
 var webFiles embed.FS
 
-// Server handles requests for one supervisor.
 type Server struct {
 	sup   *supervisor.Supervisor
 	auth  *Auth
@@ -43,7 +42,6 @@ func Listen(addr string) (net.Listener, error) {
 	return net.Listen("tcp", addr)
 }
 
-// New prepares a server for the listener's address.
 func New(sup *supervisor.Supervisor, auth *Auth, l net.Listener) *Server {
 	_, port, _ := net.SplitHostPort(l.Addr().String())
 	s := &Server{sup: sup, auth: auth, hosts: map[string]bool{"127.0.0.1:" + port: true, "localhost:" + port: true, "[::1]:" + port: true}}

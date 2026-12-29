@@ -98,7 +98,6 @@ func stateDir(flagValue string, demo bool) (string, error) {
 	return dir, err
 }
 
-// userConfig loads the settings file. The demo ignores it.
 func userConfig(demo bool) (config.Config, error) {
 	if demo {
 		return config.Config{}, nil

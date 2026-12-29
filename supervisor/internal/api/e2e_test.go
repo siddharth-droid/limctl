@@ -275,7 +275,6 @@ func (d detail) count(typ string) (n int) {
 	return
 }
 
-// Cases 1, 2 and 10.
 func TestConcurrentSessionsUsageAndNoLeaks(t *testing.T) {
 	t.Parallel()
 	e := start(t, "60ms")
@@ -353,7 +352,6 @@ func TestConcurrentSessionsUsageAndNoLeaks(t *testing.T) {
 	}
 }
 
-// Cases 3 and 4.
 func TestInterruptThenResumeKeepsHistory(t *testing.T) {
 	t.Parallel()
 	e := start(t, "50ms")
@@ -400,7 +398,6 @@ func TestInterruptThenResumeKeepsHistory(t *testing.T) {
 	}
 }
 
-// Case 5.
 func TestApprovalsAreDecidedOnce(t *testing.T) {
 	t.Parallel()
 	e := start(t, "20ms")
@@ -505,7 +502,6 @@ func TestApprovalExpires(t *testing.T) {
 	}
 }
 
-// Case 6.
 func TestRepeatedFailureRaisesOneLoopAlert(t *testing.T) {
 	t.Parallel()
 	e := start(t, "80ms")
@@ -556,7 +552,6 @@ func TestRepeatedFailureRaisesOneLoopAlert(t *testing.T) {
 	}
 }
 
-// Cases 7 and 8.
 func TestSupervisorKilledAndRestarted(t *testing.T) {
 	t.Parallel()
 	root := newRoot(t, "50ms")
@@ -663,7 +658,6 @@ func TestStopCrashAndShutdown(t *testing.T) {
 	}
 }
 
-// Case 9.
 func TestRequestsMustBeAuthenticatedAndSameOrigin(t *testing.T) {
 	t.Parallel()
 	e := start(t, "20ms")

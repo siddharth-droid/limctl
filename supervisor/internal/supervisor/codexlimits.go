@@ -22,14 +22,12 @@ const (
 
 // CodexSetup says what is known about Codex on both sides, beyond what Provider says about the one here.
 type CodexSetup struct {
-	Windows string `json:"windows"` // found | broken | missing; empty: not known
-	// Problems says why the last reading of a place failed, by host.
+	Windows     string            `json:"windows"` // found | broken | missing; empty: not known
 	Problems    map[string]string `json:"problems"`
 	BothRead    bool              `json:"both_read"`    // the last reading got an answer from both
 	SameAccount bool              `json:"same_account"` // the last reading asked both, and both named the same account
 }
 
-// codexRead is the outcome of the last "Read now".
 type codexRead struct {
 	problems map[string]string
 	both     bool

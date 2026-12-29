@@ -18,7 +18,6 @@ type Limits struct {
 	Processes int
 }
 
-// DefaultLimits suit builds and tests of ordinary projects.
 var DefaultLimits = Limits{MemoryMB: 4096, Processes: 512}
 
 func (l Limits) wrap(command []string) (args, env []string) {

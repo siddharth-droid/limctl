@@ -70,10 +70,8 @@ func Problem(err error) string {
 	return "unreadable"
 }
 
-// Aside is where a damaged file is kept.
 func Aside(path string) string { return path + ".damaged" }
 
-// Session is the last report of one session.
 type Session struct {
 	Limits map[string]Window `json:"limits,omitempty"`
 	// Worked is how long the session has waited for answers in total, in milliseconds. It grows with every answer
@@ -82,7 +80,6 @@ type Session struct {
 	ShownAt int64 `json:"shown_at"` // when agctl last saw this report, in Unix milliseconds
 }
 
-// Report is what one run of the status line says.
 type Report struct {
 	Limits  map[string]Window
 	Session string // Claude Code's own identifier. It is not stored.
@@ -332,7 +329,6 @@ func Load(path string) (Reading, error) {
 	return r, nil
 }
 
-// record stores what a document says.
 func record(path string, doc []byte, now time.Time) error {
 	report := Extract(doc, now)
 	if report.Session == "" && len(report.Limits) == 0 {

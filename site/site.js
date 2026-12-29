@@ -1,17 +1,22 @@
-import { room, start } from "./room.js";
+import { timeline } from "./timeline.js";
 
-const hero = document.querySelector(".hero"), el = room(), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, all = (s) => [...document.querySelectorAll(s)];
-if (hero) { hero.prepend(el); start(el); }
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, all = (s) => [...document.querySelectorAll(s)];
+timeline(document.querySelector(".time"));
 
 for (const b of all(".code button")) b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(b.nextElementSibling.textContent); b.textContent = "Copied"; } catch { b.textContent = "Select it"; }
   setTimeout(() => { b.textContent = "Copy"; }, 1600);
 });
 
+// Three things to look at in the running program. Arrow keys move between them, as in any row of tabs.
+const tabs = all(".tabs button"), app = document.getElementById("app"), frame = app.querySelector("iframe");
+const show = (t) => { for (const x of tabs) { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; } app.setAttribute("aria-labelledby", t.id); const to = `demo/index.html?scene=${t.dataset.scene}`; if (!frame.src.endsWith(to)) frame.src = to; };
+tabs.forEach((t, i) => { t.addEventListener("click", () => show(t)); t.addEventListener("keydown", (e) => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { const x = tabs[(i + n + 3) % 3]; x.focus(); show(x); } }); });
+
 // Sections rise once. Without this script, or with reduced motion, everything is simply there.
 if (!calm) {
   const seen = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }, { rootMargin: "0px 0px -10% 0px" });
-  for (const x of all("main > section:not(.say) > .head, .show .frame, .why article, .two, .install li, .questions > div:last-child, .last > *")) { x.dataset.rise = ""; seen.observe(x); }
+  for (const x of all("main > section:not(.say) > .head, .try .tabs, .try .frame, .two, .ways > div, .questions > div:last-child, .last > *")) { x.dataset.rise = ""; seen.observe(x); }
 }
 
 // The sentence lights up word by word as it passes the middle of the window.

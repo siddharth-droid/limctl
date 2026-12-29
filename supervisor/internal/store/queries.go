@@ -35,7 +35,6 @@ func materializeResumeTx(ctx context.Context, tx *sql.Tx, ev schema.NormalizedEv
 	return nil, err
 }
 
-// EventRecord is one persisted event.
 type EventRecord struct {
 	Seq           int64
 	SessionID     string
@@ -70,7 +69,6 @@ func (s *SQLiteStore) queryEvents(ctx context.Context, tail string, args ...any)
 	return out, rows.Err()
 }
 
-// ListEvents returns a session's audit trail in ingestion order.
 func (s *SQLiteStore) ListEvents(ctx context.Context, sessionID string) ([]EventRecord, error) {
 	return s.queryEvents(ctx, `WHERE session_id = ? ORDER BY seq`, sessionID)
 }
@@ -90,7 +88,6 @@ func (s *SQLiteStore) ListEventsByType(ctx context.Context, t schema.EventType, 
 	return s.queryEvents(ctx, `WHERE event_type = ? ORDER BY seq DESC LIMIT ?`, string(t), limit)
 }
 
-// MaxEventSeq returns the newest event sequence number, or 0.
 func (s *SQLiteStore) MaxEventSeq(ctx context.Context) (int64, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -128,14 +125,12 @@ func (s *SQLiteStore) ListUndecidedApprovals(ctx context.Context) ([]UndecidedAp
 	return out, rows.Err()
 }
 
-// TurnRecord is one turn of a session.
 type TurnRecord struct {
 	TurnID, State, Outcome, StartedAtUTC, CompletedAtUTC string
 	Index                                                int
 	DurationMS                                           *int64
 }
 
-// ListTurns returns a session's turns in order.
 func (s *SQLiteStore) ListTurns(ctx context.Context, sessionID string) ([]TurnRecord, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -167,7 +162,6 @@ func (s *SQLiteStore) DismissAttention(ctx context.Context, itemID string) error
 	return err
 }
 
-// DismissedAttention returns the IDs of dismissed items.
 func (s *SQLiteStore) DismissedAttention(ctx context.Context) (map[string]bool, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()

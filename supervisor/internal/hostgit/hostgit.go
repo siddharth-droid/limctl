@@ -19,7 +19,6 @@ import (
 	"strings"
 )
 
-// Dirs are the directories behind a workspace's .git.
 type Dirs struct {
 	Git    string // HEAD and index
 	Common string // objects, references and configuration
@@ -138,7 +137,6 @@ func baseEnv() []string {
 		"GIT_ALLOW_PROTOCOL=none", "GIT_NO_LAZY_FETCH=1", "GIT_NO_REPLACE_OBJECTS=1")
 }
 
-// Run runs one git command on the workspace.
 func Run(ctx context.Context, root string, args ...string) ([]byte, error) {
 	d, err := Find(root)
 	if err != nil {

@@ -762,7 +762,6 @@ func scanSession(row interface{ Scan(...any) error }) (SessionRecord, error) {
 	return r, err
 }
 
-// GetSession retrieves a session row by supervisor session ID.
 func (s *SQLiteStore) GetSession(ctx context.Context, sessionID string) (SessionRecord, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -788,7 +787,6 @@ func (s *SQLiteStore) querySessions(ctx context.Context, tail string, args ...an
 	return out, rows.Err()
 }
 
-// ListSessions returns the most recently updated sessions first.
 func (s *SQLiteStore) ListSessions(ctx context.Context, limit int) ([]SessionRecord, error) {
 	return s.querySessions(ctx, `ORDER BY updated_at_utc DESC LIMIT ?`, limit)
 }
@@ -1097,7 +1095,6 @@ func (s *SQLiteStore) GetSessionActivityWindow(ctx context.Context, sessionID st
 	return f.String, l.String, err
 }
 
-// CountRows is a small helper for verification tests.
 func (s *SQLiteStore) CountRows(ctx context.Context, table string) (int, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()

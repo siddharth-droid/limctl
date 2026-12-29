@@ -30,7 +30,6 @@ type Change struct {
 	Untracked bool   `json:"untracked,omitempty"`
 }
 
-// Baseline is the state of a workspace when a session started.
 type Baseline struct {
 	Head  string            `json:"head"`
 	Dirty map[string]string `json:"dirty"` // path -> content hash of files that already differed

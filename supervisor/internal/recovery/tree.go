@@ -67,7 +67,6 @@ func descendants(all map[int]Process, root int) []Process {
 	return out
 }
 
-// Descendants lists the live descendants of a process.
 func Descendants(root int) []Process { return descendants(processes(), root) }
 
 // Tracker remembers the descendants of an owned process. Agents put commands in process groups and

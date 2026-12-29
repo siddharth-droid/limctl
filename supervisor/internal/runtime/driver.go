@@ -32,7 +32,6 @@ var ErrUnavailable = errors.New("isolation driver unavailable")
 // ErrUnsupported means the driver runs here but cannot provide what this launch needs.
 var ErrUnsupported = errors.New("isolation not supported for this launch")
 
-// Spec describes one command to run for an agent session.
 type Spec struct {
 	Worktree string
 	Command  []string

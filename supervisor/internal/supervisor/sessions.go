@@ -27,7 +27,6 @@ import (
 	"agent-supervisor/internal/workspace"
 )
 
-// InputError is a problem with what the user asked for.
 type InputError struct{ msg string }
 
 func (e InputError) Error() string { return e.msg }
@@ -50,7 +49,6 @@ const (
 	maxPromptBytes       = 200 << 10
 )
 
-// StartRequest describes a new session.
 type StartRequest struct {
 	Provider  string `json:"provider"`
 	Workspace string `json:"workspace"`
@@ -454,7 +452,6 @@ func (s *Supervisor) Stop(ctx context.Context, id string) error {
 	return nil
 }
 
-// Kind says how a session relates to a real process right now.
 type Kind string
 
 const (
@@ -470,7 +467,6 @@ type Control struct {
 	Reason  string `json:"reason,omitempty"`
 }
 
-// Status is the live view of a session record.
 type Status struct {
 	Kind       Kind    `json:"kind"`
 	PID        int     `json:"pid,omitempty"`
@@ -581,5 +577,4 @@ func inspectWorkspace(ctx context.Context, dir string) (root, branch, repoID str
 	return root, branch, repoID, nil
 }
 
-// InvalidInput builds an InputError for other packages.
 func InvalidInput(msg string) error { return InputError{msg} }

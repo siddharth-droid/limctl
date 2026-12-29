@@ -74,7 +74,6 @@ func (e *env) command(cmd string) (id string, p supervisor.PendingApproval) {
 	return id, e.approval(id)
 }
 
-// output is what the agent was told about its last command.
 func (e *env) output(id string) string {
 	return e.conversation(id).last(conversation.ToolCall).Tool.Output
 }

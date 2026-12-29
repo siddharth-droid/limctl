@@ -29,7 +29,6 @@ import (
 	"agent-supervisor/internal/store"
 )
 
-// Config selects state and provider binaries.
 type Config struct {
 	StateDir        string
 	AgctlBin        string // this executable, run by Claude Code hooks
@@ -64,7 +63,6 @@ func DefaultStateDir() (string, error) {
 	return filepath.Join(base, "agent-supervisor"), nil
 }
 
-// Supervisor owns every agent process it starts.
 type Supervisor struct {
 	cfg           Config
 	Store         *store.SQLiteStore
@@ -370,7 +368,6 @@ func (s *Supervisor) periodic() {
 	}
 }
 
-// Rescan re-checks detached sessions and external agents now.
 func (s *Supervisor) Rescan() {
 	s.readOwnLimits()
 	if sum, err := recovery.ReconcileDetached(s.ctx, s.Store, s.inspector); err != nil {
@@ -412,10 +409,8 @@ func (s *Supervisor) Rescan() {
 	s.observer.report(observe.HostWSL, agents, status)
 }
 
-// Demo reports whether providers are simulated.
 func (s *Supervisor) Demo() bool { return s.cfg.Demo }
 
-// Approvals lists requests waiting for a person.
 func (s *Supervisor) Approvals() []PendingApproval { return s.broker.List() }
 
 // ReviewApproval opens a review of the exact request identified by digest and returns the confirmation
@@ -465,7 +460,6 @@ const (
 	evidenceLive = "used with a live provider"
 )
 
-// Providers returns the detected providers.
 func (s *Supervisor) Providers() []Provider { return s.providers }
 
 func (s *Supervisor) provider(id string) (Provider, bool) {
@@ -544,7 +538,6 @@ func (s *Supervisor) detectProviders() []Provider {
 	}
 }
 
-// Runtime describes an isolation driver for display.
 type Runtime struct {
 	ID              string              `json:"id"`
 	HostsLiveAgents bool                `json:"hosts_live_agents"`
@@ -552,7 +545,6 @@ type Runtime struct {
 	Note            string              `json:"note"`
 }
 
-// Runtimes lists the registered drivers.
 func (s *Supervisor) Runtimes() []Runtime {
 	notes := map[string]string{
 		"native-agent-sandbox":  "The agent runs directly and relies on its own sandbox. The supervisor adds no isolation.",

@@ -70,8 +70,6 @@ function signedOut(message) {
   $("#code").focus();
 }
 
-// ---- Rendering
-
 function parseRoute() {
   const [page = "overview", id] = location.hash.replace(/^#\/?/, "").split("/");
   if (state.overview?.observer_only) return { page: "overview" };
@@ -142,8 +140,6 @@ async function refresh() {
 let timer = null;
 const soon = () => { timer ??= setTimeout(() => { timer = null; refresh(); }, 150); };
 
-// ---- The open session
-
 /** Opens the conversation of one session and drops the previous one, content included. */
 function openTalk(s) {
   if (state.talk && state.talk.id === s?.id) return;
@@ -193,8 +189,6 @@ function setPanel(name) {
   if (state.panel === "files") loadFiles();
 }
 
-// ---- Live updates
-
 let stream = null;
 async function connect() {
   let delay = 500;
@@ -223,8 +217,6 @@ async function connect() {
     delay = Math.min(delay * 2, 8000);
   }
 }
-
-// ---- Actions
 
 function toast(message) {
   const el = $("#toast");

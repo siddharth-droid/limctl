@@ -83,7 +83,6 @@ func (s *Supervisor) probeSandbox() Sandbox {
 	return st
 }
 
-// trySandbox runs `true` in the workspace's sandbox.
 func (s *Supervisor) trySandbox(workspace string) error {
 	ctx, cancel := context.WithTimeout(s.ctx, 20*time.Second)
 	defer cancel()
@@ -111,7 +110,6 @@ func (s *Supervisor) trySandbox(workspace string) error {
 	return nil
 }
 
-// Sandbox reports the result of the check made at startup.
 func (s *Supervisor) Sandbox() Sandbox { return s.sandbox }
 
 // policy is what an approval of a command covers besides the command. It is shown, it is part of the
@@ -317,7 +315,6 @@ func (s *Supervisor) runCommand(ctx context.Context, env ipc.HookEnvelope) ipc.R
 	return ipc.RunResult{Text: text, Failed: status != schema.ToolStatusSucceeded}
 }
 
-// list names up to most paths.
 func list(paths []string, most int) string {
 	if len(paths) > most {
 		return strings.Join(paths[:most], ", ") + fmt.Sprintf(" and %d more", len(paths)-most)
@@ -409,7 +406,6 @@ func (r *runScope) toolsOK(ctx context.Context) bool {
 
 func ptr[T any](v T) *T { return &v }
 
-// tail keeps the beginning and the end of a command's output.
 type tail struct {
 	head, end []byte
 	dropped   int

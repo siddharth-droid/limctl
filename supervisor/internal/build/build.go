@@ -9,7 +9,6 @@ import (
 	"strconv"
 )
 
-// Version is set by scripts/release.sh.
 var Version = "0.4.1-dev"
 
 // Follows reports whether version a may take the place of version b automatically: a strictly later release, or a

@@ -13,8 +13,6 @@ export const time = (iso) => h("time", { datetime: iso, title: new Date(iso).toL
 const base = (p) => p.split("/").filter(Boolean).pop() ?? p;
 const total = (u) => u.total ?? (u.input === null && u.output === null ? null : (u.input ?? 0) + (u.cached_input ?? 0) + (u.cache_write ?? 0) + (u.output ?? 0));
 
-// ---- Frame
-
 const themeButton = (theme) => iconButton({ light: "light", dark: "dark" }[theme] ?? "auto", `Theme: ${{ light: "light", dark: "dark" }[theme] ?? "automatic"}`, { "data-do": "theme" });
 
 /** Shown while the connection is down. What is on the page stays, with the time it is from. */
@@ -54,8 +52,6 @@ function sidebar(o, current) {
   });
 }
 
-// ---- Overview
-
 export function overview(state) {
   if (state.overview.observer_only) return observer(state);
   const { overview: o } = state, running = o.sessions.filter((s) => s.live.kind === "active" || s.live.kind === "detached");
@@ -73,8 +69,6 @@ const sessionTable = (list) => h("table.stack.sessions", h("thead", h("tr", ["Ta
     h("td.c-task", h("a.cut", { href: `#/sessions/${s.id}`, title: s.title || s.id }, s.title || s.id)), h("td.c-state", status(f.status(s))), h("td.c-agent", f.providerName(s.provider)),
     h("td.c-folder", { title: s.workspace }, h("span.cut", base(s.workspace)), s.branch && h("small.cut", s.branch)), h("td.right.c-tokens", f.tokens(total(s.usage))), h("td.right.dim.c-updated", time(s.updated_at))))));
 
-// ---- Inbox
-
 const attentionTone = { files: ["Files", "warn"], loop: ["Loop", "warn"], uncertain: ["Check work", "warn"], failed: ["Failed", "bad"], detached: ["Detached", "warn"], quota: ["Limit", "warn"] };
 
 function attentionLine(a, o, full) {
@@ -90,8 +84,6 @@ export const attention = ({ overview: o }) => [
   o.attention.length > 0 && h("section", { "data-key": "look" }, h("h2", "Worth a look"), h("ul.lines.full", o.attention.map((a) => attentionLine(a, o, true)))),
   o.approvals.length + o.attention.length === 0 && empty("Nothing needs you", "Approval requests, stuck loops, failures and limit warnings appear here."),
 ];
-
-// ---- Approvals
 
 const question = (a) => (!a.scope.command ? "Apply these file changes?" : a.scope.isolation === "sandbox" ? "Run this in the sandbox?" : "Run this without isolation?");
 
@@ -169,8 +161,6 @@ export function endReview(box, status) {
 }
 
 const wholeFile = (text, sign) => text.replace(/\n$/, "").split("\n").map((l) => sign + l).join("\n");
-
-// ---- One session
 
 export function sessions(state) {
   const { overview: o, route, detail, detailError, talk } = state;
@@ -336,8 +326,6 @@ function toolRow(t) {
     status(guessed ? toolTone.unknown : toolTone[t.status] ?? [t.status, "idle"]));
 }
 
-// ---- Providers
-
 const guarantees = {
   write_confined: "writes stay in the workspace", read_confined: "other files unreadable", git_host_exec_safe: "cannot plant git hooks",
   sibling_refs_safe: "other branches protected", network_none: "no network", env_and_fds_scrubbed: "environment hidden",
@@ -365,8 +353,6 @@ export function runtime({ overview: o }) {
           h("td", f.access(s.isolation.configured)), h("td", f.reported(s.isolation.provider_reported)), h("td", s.isolation.verified ? "Yes" : "Nothing")))))) : h("p.dim", "No sessions yet."))),
   ];
 }
-
-// ---- Before there is data
 
 const gate = (...side) => h("main.gate", room(), h("div.gate-side", h("p.mark", "agctl"), h("div.gate-form", side)));
 

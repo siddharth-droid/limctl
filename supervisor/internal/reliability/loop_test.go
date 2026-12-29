@@ -38,7 +38,7 @@ func TestLoopDetectorStuckVsIterativeDebuggingNoiseAndMultiSession(t *testing.T)
 		t.Fatalf("fingerprint 1: %v", err)
 	}
 
-	// 1. Writing generated noise (__pycache__/calc.cpython-312.pyc) MUST NOT change workspace fingerprint!
+	// Writing generated noise (__pycache__/calc.cpython-312.pyc) MUST NOT change workspace fingerprint!
 	_ = os.MkdirAll(filepath.Join(repo, "src", "__pycache__"), 0o755)
 	_ = os.WriteFile(filepath.Join(repo, "src", "__pycache__", "calc.cpython-312.pyc"), []byte("bytecode-v1"), 0o644)
 	wsAfterNoise, err := ComputeWorkspaceFingerprint(repo)
@@ -49,7 +49,7 @@ func TestLoopDetectorStuckVsIterativeDebuggingNoiseAndMultiSession(t *testing.T)
 		t.Fatalf("generated __pycache__ artifact falsely changed workspace fingerprint: %s != %s", wsAfterNoise, ws1)
 	}
 
-	// 2. Duplicate lifecycle events (same provider_tool_call_id from stream + hook) MUST NOT inflate retry count!
+	// Duplicate lifecycle events (same provider_tool_call_id from stream + hook) MUST NOT inflate retry count!
 	if ev := det.Observe(CommandOutcome{SessionID: "sess_1", Provider: "claude-code", ProviderToolCallID: "call_1", CommandSummary: "python3 -m unittest", Failed: true, WorkspaceHash: ws1}); ev != nil {
 		t.Fatalf("unexpected alert on attempt 1")
 	}
@@ -60,18 +60,18 @@ func TestLoopDetectorStuckVsIterativeDebuggingNoiseAndMultiSession(t *testing.T)
 		t.Fatalf("unexpected alert on attempt 2")
 	}
 
-	// 3. Different session executing the identical failing command MUST NOT inflate sess_1!
+	// Different session executing the identical failing command MUST NOT inflate sess_1!
 	if ev := det.Observe(CommandOutcome{SessionID: "sess_2", Provider: "codex", ProviderToolCallID: "exec_1", CommandSummary: "python3 -m unittest", Failed: true, WorkspaceHash: ws1}); ev != nil {
 		t.Fatalf("unexpected alert on sess_2 attempt 1")
 	}
 
-	// 4. Third identical failure in sess_1 with no meaningful source change -> alert-only event!
+	// Third identical failure in sess_1 with no meaningful source change -> alert-only event!
 	alert := det.Observe(CommandOutcome{SessionID: "sess_1", Provider: "claude-code", ProviderToolCallID: "call_3", CommandSummary: "python3 -m unittest", Failed: true, WorkspaceHash: wsAfterNoise})
 	if alert == nil || alert.EventType != schema.EventReliabilityLoopDetected || alert.Payload["action"] != "alert_only" {
 		t.Fatalf("expected alert_only loop_detected on attempt 3, got %+v", alert)
 	}
 
-	// 5. Legitimate iterative debugging: modifying tracked source OR adding a relevant untracked source file resets streak -> 0 false positives!
+	// Legitimate iterative debugging: modifying tracked source OR adding a relevant untracked source file resets streak -> 0 false positives!
 	_ = os.WriteFile(filepath.Join(repo, "src", "calc.py"), []byte("def divide(a, b):\n    if b == 0: raise ValueError()\n    return a / b\n"), 0o644)
 	wsAfterEdit, _ := ComputeWorkspaceFingerprint(repo)
 	if wsAfterEdit == ws1 {

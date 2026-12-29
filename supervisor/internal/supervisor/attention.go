@@ -72,7 +72,6 @@ func (s *Supervisor) Quotas(ctx context.Context) ([]Quota, error) {
 	return out, nil
 }
 
-// label names the window for a person.
 func (q Quota) label() string {
 	name := q.Window
 	if q.DurationSeconds != nil {

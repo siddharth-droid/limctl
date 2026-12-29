@@ -282,7 +282,6 @@ func helper(t *testing.T, mode, limit string, places ...string) *running {
 
 func (r *running) told() string { b, _ := os.ReadFile(r.notes); return string(b) }
 
-// alive returns the noted processes that still run.
 func (r *running) alive() (out []int) {
 	for _, l := range strings.Split(r.told(), "\n") {
 		if p, ok := strings.CutPrefix(l, "pid "); ok {

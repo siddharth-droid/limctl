@@ -33,7 +33,6 @@ type View struct {
 	Processes  int      `json:"processes,omitempty"`
 }
 
-// FileChange is one proposed edit.
 type FileChange struct {
 	Path     string `json:"path"`
 	Kind     string `json:"kind"`

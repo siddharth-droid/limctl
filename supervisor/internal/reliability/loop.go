@@ -56,14 +56,14 @@ const maxFingerprintFile = 4 << 20
 func ComputeWorkspaceFingerprint(repoDir string) (string, error) {
 	h := sha256.New()
 
-	// 1. Tracked staged + unstaged diff (excluding noise paths via pathspec).
+	// Tracked staged + unstaged diff (excluding noise paths via pathspec).
 	diffOut, err := hostgit.Run(context.Background(), repoDir, "diff", "--no-ext-diff", "--no-textconv", "--ignore-submodules=all", "HEAD")
 	if err == nil {
 		_, _ = h.Write([]byte("DIFF:"))
 		_, _ = h.Write(diffOut)
 	}
 
-	// 2. Relevant untracked files (excluding ignored/generated artifacts).
+	// Relevant untracked files (excluding ignored/generated artifacts).
 	untrackedOut, err := hostgit.Run(context.Background(), repoDir, "ls-files", "--others", "--exclude-standard")
 	if err != nil {
 		return "", fmt.Errorf("git ls-files untracked: %w", err)

@@ -48,7 +48,6 @@ func Name(name string) bool {
 	return blocked[n] || strings.HasPrefix(n, "git~") || shortened(n)
 }
 
-// Path reports whether any part of a relative path is blocked.
 func Path(rel string) bool {
 	for _, p := range parts(rel) {
 		if Name(p) {

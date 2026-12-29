@@ -143,7 +143,6 @@ func (c *container) end(grace time.Duration) int {
 	}
 }
 
-// others lists the processes in the job except this one.
 func (c *container) others() (out []uint32) {
 	var list struct {
 		Assigned, Listed uint32

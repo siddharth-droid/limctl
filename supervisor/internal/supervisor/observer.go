@@ -44,7 +44,6 @@ type ObservedAgent struct {
 	Activity   *Activity              `json:"activity"` // nil: unknown. A running process proves nothing about work.
 }
 
-// Activity is what the agent said about itself.
 type Activity struct {
 	Status     string    `json:"status"` // busy | idle | waiting | unknown
 	WaitingFor string    `json:"waiting_for,omitempty"`
@@ -52,7 +51,6 @@ type Activity struct {
 	Source     string    `json:"source"`
 }
 
-// HostWatch says how well one side of the machine can be seen.
 type HostWatch struct {
 	State  string     `json:"state"` // live | starting | off | lost
 	Reason string     `json:"reason,omitempty"`
@@ -70,7 +68,6 @@ type Observation struct {
 	ClaudeAsked  bool            `json:"claude_asked"` // it has answered at least once since it was turned on
 }
 
-// observer merges what the two sides report.
 type observer struct {
 	mu      sync.Mutex
 	changed func()
@@ -103,7 +100,6 @@ func newObserver(enabled, want bool, changed func()) *observer {
 		hosts: map[string]*hostView{observe.HostWSL: {watch: state}, observe.HostWindows: {watch: state}}}
 }
 
-// report records one successful scan of a host.
 func (o *observer) report(host string, agents []ObservedAgent, claude *observe.ClaudeStatus) {
 	o.mu.Lock()
 	h, now := o.hosts[host], o.now().UTC()
@@ -238,8 +234,6 @@ func (s *Supervisor) SetClaudeStatus(on bool) error {
 	return nil
 }
 
-// ---- Windows
-
 // watchWindows keeps the helper running for as long as the supervisor lives.
 func (s *Supervisor) watchWindows() {
 	if _, err := os.Stat(s.cfg.WindowsHelper); s.cfg.WindowsHelper == "" || err != nil {
@@ -346,8 +340,6 @@ func helperCommand(ctx context.Context, bin string, args ...string) *exec.Cmd {
 	return cmd
 }
 
-// ---- Claude Code in WSL
-
 // wslClaudeStatus returns the latest answer and asks for a new one when it is time.
 func (s *Supervisor) wslClaudeStatus() *observe.ClaudeStatus {
 	o := s.observer
@@ -392,8 +384,6 @@ func (s *Supervisor) claudeStatus() *observe.ClaudeStatus {
 	}
 	return st
 }
-
-// ---- Quota on request
 
 // ReadQuota refreshes one provider's account limits because the user asked. It never starts a model turn.
 func (s *Supervisor) ReadQuota(ctx context.Context, provider string) error {

@@ -504,7 +504,6 @@ func TestLinkedSettingsStayLinked(t *testing.T) {
 	}
 }
 
-// install puts the stand-in for agctl in place.
 func (in Install) install(t *testing.T) {
 	self, _ := os.Executable()
 	_ = os.MkdirAll(filepath.Dir(in.Program), 0o755)

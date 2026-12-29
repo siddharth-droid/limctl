@@ -48,7 +48,6 @@ func (CommandDriver) Enforces() []Guarantee {
 		GitReadOnly, GitConfigHidden, NamedSocketsNone, KeyringHidden}
 }
 
-// Command is a prepared sandboxed command.
 type Command struct {
 	*exec.Cmd
 	files []*os.File // the sandbox's ends; closed once it runs
@@ -60,7 +59,6 @@ type Command struct {
 
 const readyMark = "ready"
 
-// Start starts the sandbox.
 func (c *Command) Start() error {
 	err := c.Cmd.Start()
 	for _, f := range c.files {
@@ -230,8 +228,6 @@ func (d CommandDriver) prepare(ctx context.Context, spec Spec) (_ *Command, err 
 	return c, nil
 }
 
-// ---- What may be shown
-
 func contains(dir, p string) bool {
 	rel, err := filepath.Rel(dir, p)
 	return err == nil && rel != ".." && !strings.HasPrefix(rel, "../")
@@ -334,8 +330,6 @@ func (d CommandDriver) toolchains() ([]string, error) {
 	return out, nil
 }
 
-// ---- Git
-
 // gitView replaces .git with a read-only one made of only what inspecting history needs. Remotes (which can
 // hold tokens), hooks, reflogs and other worktrees are left out, and the configuration is written afresh.
 func gitView(ctx context.Context, ws string, data func(string) (string, error)) ([]string, error) {
@@ -365,7 +359,6 @@ func gitView(ctx context.Context, ws string, data func(string) (string, error)) 
 
 var errPipeTooLarge = errors.New("too much data for a pipe")
 
-// pipeWith returns the reading end of a pipe that holds b.
 func pipeWith(b []byte) (*os.File, error) {
 	if len(b) > 32<<10 {
 		return nil, errPipeTooLarge

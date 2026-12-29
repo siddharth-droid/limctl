@@ -209,14 +209,12 @@ func (s *Session) Result() RunResult {
 	return s.res
 }
 
-// TurnActive reports whether a turn is running.
 func (s *Session) TurnActive() bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return s.turnActive
 }
 
-// Prompt starts another turn on the idle thread.
 func (s *Session) Prompt(text string) error {
 	s.mu.Lock()
 	switch {

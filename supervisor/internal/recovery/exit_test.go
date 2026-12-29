@@ -18,7 +18,7 @@ func TestFinalizeOnExitDistinguishesStartupFailureFromPartialExecution(t *testin
 	}
 	defer st.Close()
 
-	// Case 1: Startup failure (still in 'starting') -> failed + task_outcome='failed', live PID cleared.
+	// Startup failure (still in 'starting') -> failed + task_outcome='failed', live PID cleared.
 	_ = st.CreateSession(ctx, store.SessionRecord{SessionID: "s_start_fail", Provider: "claude-code", State: schema.SessionStarting, WorktreePath: "/tmp/wt"})
 	_ = st.UpdateProcessInfo(ctx, "s_start_fail", 1234, 1234, nil)
 	if err := FinalizeOnExit(ctx, st, "s_start_fail", "claude-code", 1, false, ""); err != nil {
@@ -29,7 +29,7 @@ func TestFinalizeOnExitDistinguishesStartupFailureFromPartialExecution(t *testin
 		t.Fatalf("unexpected startup failure record: %+v", r1)
 	}
 
-	// Case 2: Non-zero exit after entering 'running' without terminal event -> failed + task_outcome='uncertain'.
+	// Non-zero exit after entering 'running' without terminal event -> failed + task_outcome='uncertain'.
 	_ = st.CreateSession(ctx, store.SessionRecord{SessionID: "s_partial_fail", Provider: "claude-code", State: schema.SessionRunning, WorktreePath: "/tmp/wt"})
 	_ = st.UpdateProcessInfo(ctx, "s_partial_fail", 5678, 5678, nil)
 	if err := FinalizeOnExit(ctx, st, "s_partial_fail", "claude-code", 137, false, ""); err != nil {

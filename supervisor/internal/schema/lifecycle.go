@@ -31,7 +31,6 @@ const (
 	TaskOutcomeUnknown   TaskOutcome = "unknown"
 )
 
-// TurnState represents the 7-state per-turn lifecycle.
 type TurnState string
 
 const (
@@ -182,7 +181,6 @@ func ValidateSessionTransition(from, to SessionState) error {
 	return nil
 }
 
-// IsActive reports whether the state describes work in progress.
 func (s SessionState) IsActive() bool {
 	return s == SessionCreated || s == SessionStarting || s == SessionRunning || s == SessionAwaitingApproval
 }

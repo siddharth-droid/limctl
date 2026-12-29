@@ -34,12 +34,10 @@ const (
 	CodexMissing = "missing"
 )
 
-// Request is one line to the Windows helper.
 type Request struct {
 	ClaudeStatus bool `json:"claude_status"`
 }
 
-// ClaudeStatus is what `claude agents --json` said.
 type ClaudeStatus struct {
 	At       time.Time       `json:"at"`
 	Sessions []ClaudeSession `json:"sessions"`

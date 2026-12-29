@@ -33,7 +33,7 @@ func TestCrashRecoveryDetachedUnknownRecycledPIDAndIdempotentRestarts(t *testing
 	}
 	defer st.Close()
 
-	// 1. Live mock subprocess (on Linux/WSL2 use real LinuxProcInspector + disposable sleep subprocess).
+	// Live mock subprocess (on Linux/WSL2 use real LinuxProcInspector + disposable sleep subprocess).
 	var insp ProcessInspector
 	var livePID int
 	var liveTicks int64

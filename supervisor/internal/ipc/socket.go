@@ -60,7 +60,6 @@ type RunResult struct {
 // RunHandler has a command approved and runs it. ctx ends when the caller goes away.
 type RunHandler func(ctx context.Context, env HookEnvelope) RunResult
 
-// Decision answers a gate request.
 type Decision string
 
 const (
@@ -118,7 +117,6 @@ func (s *Server) SetGate(g GateHandler) {
 	s.gate = g
 }
 
-// SetRun installs the handler that runs commands.
 func (s *Server) SetRun(r RunHandler) {
 	s.mu.Lock()
 	defer s.mu.Unlock()

@@ -20,7 +20,6 @@ import (
 // Codex settings stay as they are.
 var Args = []string{"--disable", "plugins", "--disable", "remote_plugin", "app-server", "--listen", "stdio://"}
 
-// Answer is what one Codex said.
 type Answer struct {
 	Quota *schema.QuotaPayload `json:"quota,omitempty"`
 	// Account is a digest of the account Codex named, or empty when it named none. Equal digests are the same account.

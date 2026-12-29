@@ -14,16 +14,11 @@
 ## Install
 
 ```sh
-v=0.5.0-alpha.1
-curl -LO https://github.com/siddharth-droid/agctl/releases/download/v$v/agctl-$v-linux-amd64.tar.gz
-curl -LO https://github.com/siddharth-droid/agctl/releases/download/v$v/agctl-$v-linux-amd64.tar.gz.sha256
-sha256sum -c agctl-$v-linux-amd64.tar.gz.sha256
-tar xzf agctl-$v-linux-amd64.tar.gz
-./agctl-$v-linux-amd64/install.sh
+curl -fsSL https://siddharth-droid.github.io/agctl/install.sh | sh
 agctl observe
 ```
 
-The installer copies one program to `~/.local/bin`, and on WSL a small Windows helper next to it. It needs no root and changes no settings. `agctl observe` prints an address and a sign-in code for your browser.
+[The script](site/install.sh) downloads one release from this repository, compares its checksum and copies one program to `~/.local/bin`, and on WSL a small Windows helper next to it. It needs no root and changes no settings. `agctl observe` prints an address and a sign-in code for your browser.
 
 **Claude Code's limits need one more step.** Claude Code tells them only to its status line:
 

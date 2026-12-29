@@ -112,7 +112,6 @@ func TestWorkspaceChangesWinOverTheCommand(t *testing.T) {
 	}
 }
 
-// brief lists a small tree in one line.
 func brief(t *testing.T, dir string) string {
 	var out []string
 	must(t, filepath.WalkDir(dir, func(p string, e os.DirEntry, err error) error {

@@ -185,7 +185,6 @@ type Run struct {
 	res        RunResult
 }
 
-// Start launches Claude Code with cfg.Prompt.
 func Start(ctx context.Context, st *store.SQLiteStore, cfg RunConfig) (*Run, error) {
 	if cfg.ClaudeBin == "" {
 		cfg.ClaudeBin = "claude"

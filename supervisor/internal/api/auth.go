@@ -50,7 +50,6 @@ func randomToken() (string, error) {
 	return base64.RawURLEncoding.EncodeToString(b), nil
 }
 
-// OpenAuth loads or creates the CLI token.
 func OpenAuth(stateDir string) (*Auth, error) {
 	a := &Auth{dir: stateDir, sessions: map[string]time.Time{}}
 	path := filepath.Join(stateDir, tokenFile)
@@ -138,7 +137,6 @@ func (a *Auth) Redeem(code string) (string, time.Time, error) {
 	return token, ends, a.saveLocked()
 }
 
-// Revoke ends a browser token.
 func (a *Auth) Revoke(token string) {
 	a.mu.Lock()
 	defer a.mu.Unlock()

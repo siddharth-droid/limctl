@@ -63,7 +63,6 @@ func (in Install) command(original string) (string, error) {
 	return "{ [ -x " + p + " ] && " + p + " statusline -pass " + f + " || cat; } | {\n" + original + "\n}", nil
 }
 
-// member is one entry of a JSON object, by position.
 type member struct{ key, start, end int }
 
 // find locates a key at the top level of a JSON object. Everything else in the document stays as it is.
@@ -141,7 +140,6 @@ func current(doc []byte) (line, cmd member, text string, have bool, err error) {
 	return line, cmd, text, true, nil
 }
 
-// On works out how to add agctl to the status line.
 func (in Install) On() (Plan, error) {
 	doc, existed, err := in.read()
 	if err != nil {
@@ -253,7 +251,6 @@ func onlyOurs(line []byte) bool {
 	return json.Unmarshal(line, &v) == nil && len(v) == 2 && v["type"] == "command"
 }
 
-// cut removes one member with the comma that belongs to it.
 func cut(doc []byte, m member) []byte {
 	after := bytes.TrimLeft(doc[m.end:], " \t\r\n")
 	if after[0] == ',' {

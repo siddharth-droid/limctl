@@ -69,7 +69,6 @@ func TestUnixSocketValidationBoundsAndConcurrentSQLiteIngestion(t *testing.T) {
 		t.Fatalf("expected 0600 socket perms, got %v (err=%v)", info, err)
 	}
 
-	// 1. Reject bad token.
 	err = SendHookEvent(srv.SocketPath(), HookEnvelope{
 		Token:               "wrong-token",
 		SupervisorSessionID: "sess_a",
@@ -80,7 +79,6 @@ func TestUnixSocketValidationBoundsAndConcurrentSQLiteIngestion(t *testing.T) {
 		t.Fatalf("expected unauthorized error, got %v", err)
 	}
 
-	// 2. Reject unregistered / unmanaged session.
 	err = SendHookEvent(srv.SocketPath(), HookEnvelope{
 		Token:               srv.Token(),
 		SupervisorSessionID: "sess_unregistered",
@@ -91,7 +89,6 @@ func TestUnixSocketValidationBoundsAndConcurrentSQLiteIngestion(t *testing.T) {
 		t.Fatalf("expected unknown session error, got %v", err)
 	}
 
-	// 3. Reject oversized payload (> MaxMessageBytes).
 	huge := strings.Repeat("x", MaxMessageBytes+1024)
 	err = SendHookEvent(srv.SocketPath(), HookEnvelope{
 		Token:               srv.Token(),
@@ -103,7 +100,7 @@ func TestUnixSocketValidationBoundsAndConcurrentSQLiteIngestion(t *testing.T) {
 		t.Fatalf("expected size limit error, got %v", err)
 	}
 
-	// 4. Fire 40 concurrent hook + direct stream writes across two sessions: zero errors, zero drops, 100% attribution.
+	// Fire 40 concurrent hook + direct stream writes across two sessions: zero errors, zero drops, 100% attribution.
 	var wg sync.WaitGroup
 	errCh := make(chan error, 80)
 	for i := 0; i < 20; i++ {

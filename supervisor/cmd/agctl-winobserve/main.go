@@ -189,8 +189,6 @@ func antigravityQuota() error {
 	return json.NewEncoder(os.Stdout).Encode(w)
 }
 
-// ---- Windows
-
 var (
 	kernel32      = syscall.NewLazyDLL("kernel32.dll")
 	queryPath     = kernel32.NewProc("QueryFullProcessImageNameW")

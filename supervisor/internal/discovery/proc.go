@@ -141,7 +141,7 @@ func DiscoverExternal(ctx context.Context, st *store.SQLiteStore, lister Process
 			continue
 		}
 
-		// 1. Exact identity match (PID + StartTicks + BootID) -> managed
+		// Exact identity match (PID + StartTicks + BootID) -> managed
 		matchedManaged := false
 		for _, s := range managedSessions {
 			if s.PID != nil && *s.PID == p.PID &&
@@ -165,7 +165,7 @@ func DiscoverExternal(ctx context.Context, st *store.SQLiteStore, lister Process
 			continue
 		}
 
-		// 2. Unreadable CWD -> cannot verify workspace ownership -> unknown
+		// Unreadable CWD -> cannot verify workspace ownership -> unknown
 		if p.CWD == "" {
 			results = append(results, DiscoveredSession{
 				Agent:           p.Agent,
@@ -178,7 +178,7 @@ func DiscoverExternal(ctx context.Context, st *store.SQLiteStore, lister Process
 			continue
 		}
 
-		// 3. Same provider + worktree as a tracked session without matching PID -> partially_managed
+		// Same provider + worktree as a tracked session without matching PID -> partially_managed
 		matchedPartial := false
 		for _, s := range managedSessions {
 			if s.Provider == prov && filepath.Clean(s.WorktreePath) == filepath.Clean(p.CWD) {
@@ -200,7 +200,7 @@ func DiscoverExternal(ctx context.Context, st *store.SQLiteStore, lister Process
 			continue
 		}
 
-		// 4. External process outside supervisor tracking -> unmanaged
+		// External process outside supervisor tracking -> unmanaged
 		results = append(results, DiscoveredSession{
 			Agent:           p.Agent,
 			PID:             p.PID,

@@ -50,7 +50,6 @@ func commandDriver(t *testing.T) CommandDriver {
 	return CommandDriver{Path: os.Getenv("AGSUP_BWRAP"), Layers: layers(t), Limits: DefaultLimits}
 }
 
-// layers is on the same kind of disk as a real state directory.
 func layers(t *testing.T) string {
 	cache, err := os.UserCacheDir()
 	must(t, err)
@@ -61,7 +60,6 @@ func layers(t *testing.T) string {
 	return dir
 }
 
-// tree fingerprints every file below dir.
 func tree(t *testing.T, dir string) string {
 	h := sha256.New()
 	must(t, filepath.WalkDir(dir, func(p string, e fs.DirEntry, err error) error {

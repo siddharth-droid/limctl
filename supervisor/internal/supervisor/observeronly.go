@@ -25,7 +25,6 @@ var ErrObserverOnly = errors.New("agctl is running as an observer: it cannot sta
 // runtime to start an agent with, no channel on which an agent could ask it for anything, and no approvals.
 func (s *Supervisor) ObserverOnly() bool { return s.cfg.ObserverOnly }
 
-// LimitsSource says how one place reports Claude Code's limits.
 type LimitsSource struct {
 	On       bool       `json:"on"`
 	Reading  bool       `json:"reading"`             // there has been one since they were cleared
@@ -36,7 +35,6 @@ type LimitsSource struct {
 	DamagedAt *time.Time `json:"damaged_at,omitempty"`
 }
 
-// Setup says what the observer has to work with here.
 type Setup struct {
 	WSL           bool                    `json:"wsl"` // this is WSL, not a Linux computer
 	WindowsHelper bool                    `json:"windows_helper"`
@@ -62,13 +60,11 @@ func LimitsInstall(stateDir, agctl string) (claudelimits.Install, error) {
 		Record: filepath.Join(filepath.Dir(conf), "claude-status-line.json"), Shell: true}, nil
 }
 
-// OnWSL reports whether this Linux runs inside Windows.
 func OnWSL() bool {
 	b, _ := os.ReadFile("/proc/sys/kernel/osrelease")
 	return strings.Contains(strings.ToLower(string(b)), "microsoft")
 }
 
-// Setup returns what is known at this moment.
 func (s *Supervisor) Setup() Setup {
 	_, err := os.Stat(s.cfg.WindowsHelper)
 	codex := s.codexSetup()

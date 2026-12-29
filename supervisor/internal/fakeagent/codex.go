@@ -74,7 +74,6 @@ func (s *codexServer) save() {
 	_ = os.WriteFile(filepath.Join(s.home, "fake-threads.json"), b, 0o600)
 }
 
-// Codex runs the simulated `codex` command.
 func Codex(args []string, in io.Reader, out io.Writer) int {
 	if len(args) > 0 && args[0] == "--version" {
 		fmt.Fprintln(out, "codex-cli 0.177.3")

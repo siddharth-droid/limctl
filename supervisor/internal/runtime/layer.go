@@ -62,7 +62,6 @@ func (l *Layer) command(args []string) []string {
 	return append([]string{"/usr/bin/unshare", "--user", "--map-root-user", "--mount", "--propagation", "private", "/bin/sh", "-c", mountLayer, "sh", l.dir, l.workspace}, args...)
 }
 
-// Discard removes the layer.
 func (l *Layer) Discard() error { return removeLayers(l.dir) }
 
 // RemoveLayers deletes every layer below dir. Only the supervisor that owns the directory may call it, and
@@ -133,7 +132,6 @@ type keeper struct {
 	errs    error
 }
 
-// testStep lets tests act at a certain point of a copy.
 var testStep = func(point, path string) {}
 
 var (

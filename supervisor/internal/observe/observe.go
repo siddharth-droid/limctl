@@ -37,7 +37,6 @@ type Raw struct {
 	Workspace string
 }
 
-// Confidence says how a process was recognised.
 type Confidence string
 
 const (

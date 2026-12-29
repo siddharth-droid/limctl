@@ -52,7 +52,6 @@ func newBroker(changed func(), review time.Duration) *broker {
 	return &broker{pending: map[string]*PendingApproval{}, changed: changed, review: review}
 }
 
-// Authorize implements approval.Authorizer.
 func (b *broker) Authorize(ctx context.Context, req approval.Request) (*approval.Grant, error) {
 	view, err := approval.Describe(req)
 	if err != nil {

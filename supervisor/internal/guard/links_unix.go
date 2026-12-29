@@ -7,7 +7,6 @@ import (
 	"syscall"
 )
 
-// links counts the names of a file.
 func links(fi fs.FileInfo) uint64 {
 	if st, ok := fi.Sys().(*syscall.Stat_t); ok {
 		return uint64(st.Nlink)

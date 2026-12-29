@@ -47,7 +47,6 @@ type File struct {
 	Diff     string    `json:"diff,omitempty"`
 }
 
-// Tool describes a tool call.
 type Tool struct {
 	Name     string `json:"name"`
 	Input    string `json:"input"` // command, path or pattern
@@ -65,7 +64,6 @@ type Note struct {
 	Paths []string `json:"paths"`
 }
 
-// Item is one entry of a conversation.
 type Item struct {
 	ID      string    `json:"id"`
 	Kind    Kind      `json:"kind"`
@@ -78,7 +76,6 @@ type Item struct {
 	rev int64
 }
 
-// Rev changes whenever the item does.
 func (i Item) Rev() int64 { return i.rev }
 
 const (
@@ -156,7 +153,6 @@ type log struct {
 	subs    map[chan struct{}]bool
 }
 
-// Store keeps the conversations of all sessions.
 type Store struct {
 	mu      sync.Mutex
 	logs    map[string]*log
@@ -254,12 +250,10 @@ func (r *Recorder) SetToolStatus(id, status string) {
 	})
 }
 
-// Say adds a finished message.
 func (r *Recorder) Say(id string, kind Kind, text string) {
 	r.Update(id, kind, func(i *Item) { i.Text, i.Status = text, Complete })
 }
 
-// Finish marks an existing item complete.
 func (r *Recorder) Finish(id string) {
 	if r == nil {
 		return
@@ -340,14 +334,12 @@ func (s *Store) trim(current *log) {
 	}
 }
 
-// Snapshot is a copy of one conversation.
 type Snapshot struct {
 	Items   []Item
 	Trimmed bool
 	Saved   bool
 }
 
-// Get copies a session's conversation.
 func (s *Store) Get(session string) Snapshot {
 	s.mu.Lock()
 	defer s.mu.Unlock()

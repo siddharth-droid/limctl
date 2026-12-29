@@ -38,7 +38,6 @@ const (
 type EventType string
 
 const (
-	// 1. Session lifecycle
 	EventSessionCreated      EventType = "session.created"
 	EventSessionStateChanged EventType = "session.state_changed"
 	EventSessionRecovered    EventType = "session.recovered"
@@ -47,13 +46,11 @@ const (
 	// the only event that may leave a terminal state.
 	EventSessionResumed EventType = "session.resumed"
 
-	// 2. Turn lifecycle
 	EventTurnStarted     EventType = "turn.started"
 	EventTurnCompleted   EventType = "turn.completed"
 	EventTurnInterrupted EventType = "turn.interrupted"
 	EventTurnFailed      EventType = "turn.failed"
 
-	// 3. Tool execution
 	EventToolRequested EventType = "tool.requested"
 	EventToolStarted   EventType = "tool.started"
 	EventToolProgress  EventType = "tool.progress"
@@ -62,7 +59,6 @@ const (
 	// ever reporting a result for this tool. It is never a substitute for tool.completed.
 	EventToolReconciled EventType = "tool.reconciled"
 
-	// 4. Approvals & control actions (requested separated from confirmed outcomes)
 	EventApprovalRequested EventType = "approval.requested"
 	EventApprovalDecided   EventType = "approval.decided"
 	EventControlRequested  EventType = "control.requested"
@@ -72,25 +68,20 @@ const (
 	// EventProcessCleanup reports whether anything an exited agent started was still running.
 	EventProcessCleanup EventType = "process.cleanup"
 
-	// 5. Usage updates
 	EventUsageUpdated EventType = "usage.updated"
 
-	// 6. Quota updates
 	EventQuotaUpdated EventType = "quota.updated"
 
-	// 7. Errors, warnings, and interruptions
 	EventErrorRaised        EventType = "error.raised"
 	EventWarningRaised      EventType = "warning.raised"
 	EventInterruptRequested EventType = "interrupt.requested"
 	EventInterruptCompleted EventType = "interrupt.completed"
 
-	// 8. Reliability alerts
 	EventReliabilityLoopDetected   EventType = "reliability.loop_detected"
 	EventReliabilityThrashDetected EventType = "reliability.thrash_detected"
 	EventReliabilityActionTaken    EventType = "reliability.action_taken"
 )
 
-// ApprovalDecider records who made an approval decision.
 type ApprovalDecider string
 
 const (
@@ -250,7 +241,6 @@ type QuotaPayload struct {
 	Windows          []QuotaWindow `json:"windows"`
 }
 
-// ToolStatus enumerates tool execution states.
 type ToolStatus string
 
 const (
@@ -306,7 +296,6 @@ type NormalizedEvent struct {
 	SupervisorTurnID    string `json:"supervisor_turn_id,omitempty"`
 	SupervisorToolID    string `json:"supervisor_tool_id,omitempty"`
 
-	// Provider-native IDs (strictly separated from supervisor IDs)
 	Provider           string `json:"provider"`
 	ProviderVersion    string `json:"provider_version,omitempty"`
 	AccountProfileID   string `json:"account_profile_id,omitempty"`
