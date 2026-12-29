@@ -14,11 +14,11 @@
 ## Install
 
 ```sh
-curl -fsSL https://siddharth-droid.github.io/limctl/install.sh | sh
+curl -fsSL https://limctl.siddharthnegi.dev/install.sh | sh
 limctl observe
 ```
 
-[The script](site/install.sh) downloads one release from this repository, compares its checksum and copies one program to `~/.local/bin`, and on WSL a small Windows helper next to it. It needs no root and changes no settings. `limctl observe` prints an address and a sign-in code for your browser.
+[The script](https://limctl.siddharthnegi.dev/install.sh) downloads one release from this repository, compares its checksum and copies one program to `~/.local/bin`, and on WSL a small Windows helper next to it. It needs no root and changes no settings. `limctl observe` prints an address and a sign-in code for your browser.
 
 **Claude Code's limits need one more step.** Claude Code tells them only to its status line:
 
